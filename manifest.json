@@ -1,0 +1,14 @@
+{
+  "name": "Runes Kokebok",
+  "short_name": "Kokebok",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#c8341f",
+  "theme_color": "#c8341f",
+  "lang": "no",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}
