@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Runes Kokebok</title>
+<meta name="description" content="Runes Kokebok: hjemmelagde oppskrifter med kategorier, søk, favoritter og avkrysning mens du lager mat.">
+<meta name="theme-color" content="#c8341f">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kokebok">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* ---------- Farger og grunnoppsett ---------- */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf6f1,#17120f);--card:light-dark(#fff,#231c18);--soft:light-dark(#f6e9df,#2e241e);
+--ink:light-dark(#1f1714,#f3ebe4);--mute:light-dark(#6b5d55,#b8aaa0);--line:light-dark(#eadbd0,#3a2f29);
+--tom:#c8341f;--tomd:#9e2414;--basil:#2f6b3a;--saf:#f2b632;--terra:#b5562e;
+--top:env(safe-area-inset-top,0px);--bunn:env(safe-area-inset-bottom,0px);--tab:64px}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:17px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(var(--tab) + var(--bunn))}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:800;line-height:1.1;margin:0}
+button{font:inherit;color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+:focus-visible{outline:3px solid var(--saf);outline-offset:2px}
+.skjult{display:none!important}
+
+/* ---------- Toppfelt ---------- */
+header.topp{background:var(--tom);color:#fff8f2;padding-top:var(--top);position:sticky;top:0;z-index:20;box-shadow:0 2px 12px #0002}
+.topp .rad{display:flex;align-items:center;gap:12px;padding-top:12px;padding-bottom:10px}
+.topp h1{font-size:26px;flex:1;display:flex;align-items:center;gap:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topp h1 svg{width:34px;height:34px;flex:none}
+.sok{position:relative;padding-bottom:12px}
+.sok input{width:100%;font:17px "Nunito Sans",sans-serif;padding:12px 44px 12px 44px;border:0;border-radius:14px;background:#fff8f2;color:#1f1714;min-height:48px}
+.sok input::placeholder{color:#8a7a70}
+.sok svg{position:absolute;left:14px;top:14px;width:20px;height:20px}
+.sok .tom-sok{position:absolute;right:6px;top:4px;width:40px;height:40px;border:0;background:none;color:#6b5d55;font-size:22px;cursor:pointer}
+
+/* ---------- Visninger ---------- */
+.vis{padding-top:16px;padding-bottom:24px}
+.velkommen{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}
+.velkommen span{background:var(--soft);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px;color:var(--mute)}
+.velkommen b{font:800 18px Fraunces,serif;color:var(--tom);margin-right:4px}
+h2.overskrift{font-size:28px;margin:6px 0 6px}
+.ingress{color:var(--mute);margin:0 0 16px}
+
+/* Kategorier: én rad man sveiper sidelengs */
+.chips{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 16px 10px;margin:0 -16px 6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;scroll-snap-align:start;font:700 15px "Nunito Sans",sans-serif;min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--c);background:var(--card);cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.chip i{font-style:normal;font-size:13px;color:var(--mute)}
+.chip[aria-pressed=true]{background:var(--c);color:#fff}
+.chip[aria-pressed=true] i{color:#fff}
+.chip.nullstill{border-color:var(--line);color:var(--mute)}
+.teller{font-weight:700;color:var(--mute);margin:0 0 12px;font-size:15px}
+
+/* Oppskriftskort: liste på mobil, rutenett på større skjerm */
+.liste{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.kort{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-align:left;padding:0;cursor:pointer}
+.kort .bilde{background:var(--c);aspect-ratio:3/1;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.kort .bilde svg{height:112%;width:auto;display:block}
+.kort .tekst{padding:12px 16px 14px;display:flex;flex-direction:column;gap:7px;flex:1}
+.kort h3{font-size:20px;line-height:1.2}
+.kort p{margin:0;color:var(--mute);font-size:15px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.kort .meta{font-size:13px;margin-top:auto}
+.stjerne{position:absolute;top:8px;right:8px;width:42px;height:42px;border:0;border-radius:50%;background:#fffd;color:#1f1714;cursor:pointer;display:grid;place-items:center;box-shadow:0 1px 6px #0002}
+.stjerne svg{width:24px;height:24px}
+.stjerne[aria-pressed=true]{color:#d99a00}
+@media(min-width:640px){.kort .bilde{aspect-ratio:5/3}.kort .bilde svg{height:auto;width:100%}.kort h3{font-size:21px}}
+@media(prefers-reduced-motion:no-preference){.kort{transition:transform .15s,box-shadow .15s}.kort:active{transform:scale(.98)}}
+@media(hover:hover){.kort:hover{box-shadow:0 8px 24px light-dark(#c8341f22,#0006)}}
+.tagger{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--soft);white-space:nowrap}
+.tag::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c);margin-right:5px;vertical-align:1px}
+.meta{display:flex;flex-wrap:wrap;gap:2px 12px;font-weight:700;color:var(--mute)}
+.meta span{display:inline-flex;align-items:center;gap:4px}
+.tomt{text-align:center;color:var(--mute);padding:30px 10px}
+.tomt svg{width:90px;height:90px;display:block;margin:0 auto 10px;opacity:.8}
+
+/* Tips og ønskeliste */
+.tips{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.tip{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start}
+.tip svg{width:48px;height:48px}
+.tip b{display:block;font-size:17px;margin-bottom:2px}
+.tip p{margin:0;color:var(--mute);font-size:15px}
+.onsker{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.onsker li{border:2px dashed var(--line);border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;background:var(--card)}
+.onsker li span{flex:none;width:36px;height:36px;border-radius:50%;background:var(--saf);display:grid;place-items:center;font:800 19px Fraunces,serif;color:#1f1714}
+.onsker small{display:block;color:var(--mute);font-size:15px;margin-top:2px}
+.bunntekst{color:var(--mute);font-size:14px;text-align:center;margin:26px 0 6px}
+
+/* ---------- Installer-hint ---------- */
+.hint.av{display:none}
+.hint{display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:16px;padding:12px 14px;margin-bottom:14px}
+.hint img{width:40px;height:40px;border-radius:10px;flex:none}
+.hint div{flex:1;font-size:14px;line-height:1.4}
+.hint b{display:block}
+.hint button{border:0;background:none;color:var(--mute);font-size:22px;width:40px;height:40px;cursor:pointer;flex:none}
+.hint .inst{background:var(--tom);color:#fff;font-weight:800;font-size:15px;width:auto;padding:0 14px;border-radius:999px;height:40px}
+
+/* ---------- Bunnmeny ---------- */
+nav.bunn{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);padding-bottom:var(--bunn);display:flex;justify-content:center}
+nav.bunn .inn{display:flex;width:100%;max-width:560px}
+nav.bunn a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:var(--tab);text-decoration:none;color:var(--mute);font-size:12px;font-weight:800}
+nav.bunn svg{width:26px;height:26px}
+nav.bunn a[aria-current=page]{color:var(--tom)}
+nav.bunn a[aria-current=page] svg{transform:translateY(-1px)}
+
+/* ---------- Oppskriftsside ---------- */
+#oppskrift{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#oppskrift .hode{background:var(--c);position:relative;padding-top:var(--top)}
+#oppskrift .hode svg.ill{display:block;width:100%;max-width:640px;height:auto;max-height:42vh;margin:0 auto}
+.knapper{position:absolute;top:calc(var(--top) + 10px);left:10px;right:10px;display:flex;gap:8px}
+.knapper .rund{width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#1f1714;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 10px #0003}
+.knapper .rund svg{width:24px;height:24px}
+.knapper .fyll{flex:1}
+.knapper .rund[aria-pressed=true]{color:#c28a00}
+.op{max-width:900px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-left,0px)) calc(40px + var(--bunn))}
+.op h2{font-size:clamp(28px,7vw,40px);margin:10px 0 8px}
+.op .beskr{margin:0 0 12px;color:var(--mute);font-size:18px}
+.op .meta{font-size:15px;gap:8px}
+.op .meta span{background:var(--soft);border-radius:999px;padding:5px 12px;color:var(--ink)}
+.merk{background:var(--soft);border-radius:14px;padding:12px 16px;margin-top:14px}
+.advarsel{border-left:5px solid var(--saf)}
+.vaken{display:flex;align-items:center;gap:12px;margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;cursor:pointer;width:100%;text-align:left}
+.vaken .bryter{flex:none;width:50px;height:30px;border-radius:999px;background:var(--line);position:relative;transition:background .2s}
+.vaken .bryter::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:left .2s}
+.vaken[aria-pressed=true] .bryter{background:var(--basil)}
+.vaken[aria-pressed=true] .bryter::after{left:23px}
+.vaken b{display:block}
+.vaken small{color:var(--mute);font-size:14px}
+.faner{position:sticky;top:0;z-index:5;display:flex;gap:4px;background:var(--bg);padding:12px 0 8px;margin-top:8px}
+.faner button{flex:1;min-height:46px;border:2px solid var(--tom);background:var(--card);color:var(--tom);font-weight:800;border-radius:12px;cursor:pointer}
+.faner button[aria-selected=true]{background:var(--tom);color:#fff}
+.kolonner{display:grid;gap:24px}
+.kolonner h3{font-size:22px;color:var(--tom);margin:6px 0 10px;display:flex;align-items:baseline;gap:10px}
+.kolonner h3 small{font:700 14px "Nunito Sans",sans-serif;color:var(--mute)}
+.ingr,.steg{list-style:none;margin:0;padding:0}
+.ingr li.punkt{display:flex;gap:12px;align-items:flex-start;padding:10px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.ingr .boks{flex:none;width:24px;height:24px;border:2px solid var(--basil);border-radius:7px;margin-top:2px;display:grid;place-items:center}
+.ingr .boks svg{width:16px;height:16px;opacity:0}
+.ingr li.ferdig{color:var(--mute);text-decoration:line-through}
+.ingr li.ferdig .boks{background:var(--basil)}
+.ingr li.ferdig .boks svg{opacity:1}
+.steg{counter-reset:s}
+.steg li.punkt{counter-increment:s;display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;padding:12px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.steg li.punkt::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--tom);color:#fff;display:grid;place-items:center;font:800 17px Fraunces,serif}
+.steg li.ferdig{color:var(--mute)}
+.steg li.ferdig::before{content:"✓";background:var(--basil)}
+li.del{font:800 17px Fraunces,serif;color:var(--terra);padding:18px 4px 4px;border:0}
+li.del:first-child{padding-top:0}
+.nullstill-knapp{margin-top:12px;border:0;background:none;color:var(--mute);text-decoration:underline;cursor:pointer;padding:8px 0;font-size:15px}
+.liten{font-size:14px;color:var(--mute);margin:6px 0 0}
+@media(max-width:759px){.kolonner [data-panel]:not(.aktiv){display:none}.kolonner h3{display:none}}
+@media(min-width:760px){.faner{display:none}.kolonner{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}}
+.handlinger{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.handlinger button{flex:1 1 0;justify-content:center;white-space:nowrap;min-height:48px;padding:0 12px;border-radius:999px;font-weight:800;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;border:2px solid var(--tom)}
+.handlinger svg{width:20px;height:20px}
+.handlinger .hoved{background:var(--tom);color:#fff}
+.handlinger .kant{background:var(--card);color:var(--tom)}
+#utskrift{display:none}
+@media print{
+  @page{margin:16mm}
+  body{padding:0;background:#fff;color:#000;font-size:11.5pt}
+  body>*:not(#utskrift){display:none!important}
+  #utskrift{display:block;color:#000}
+  #utskrift h1{font:800 24pt Fraunces,Georgia,serif;margin:0 0 4pt}
+  #utskrift .u-beskr{margin:0 0 6pt;color:#333}
+  #utskrift .u-meta{font-weight:700;color:#444;margin:0 0 10pt;padding-bottom:8pt;border-bottom:1.5pt solid #c8341f}
+  #utskrift .u-kol{display:grid;grid-template-columns:1fr 1.5fr;gap:18pt}
+  #utskrift h2{font:800 14pt Fraunces,Georgia,serif;color:#c8341f;margin:0 0 6pt}
+  #utskrift ul,#utskrift ol{margin:0;padding-left:16pt}
+  #utskrift li{margin-bottom:3pt;break-inside:avoid}
+  #utskrift li.u-del{list-style:none;margin:8pt 0 3pt -16pt;font-weight:800;color:#b5562e}
+  #utskrift .u-merk{border:1pt solid #ddd;border-radius:6pt;padding:6pt 9pt;margin-top:10pt;break-inside:avoid}
+  #utskrift .u-fot{margin-top:14pt;font-size:9pt;color:#777}
+}
+.toast{position:fixed;left:50%;bottom:calc(var(--tab) + var(--bunn) + 16px);transform:translateX(-50%);background:#1f1714;color:#fff8f2;padding:10px 18px;border-radius:999px;font-weight:700;z-index:60;box-shadow:0 4px 16px #0004}
+</style>
+</head>
+<body>
+
+<header class="topp"><div class="wrap">
+  <div class="rad">
+    <h1><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#f2b632"/><path d="M12 32 Q12 50 26 51 L38 51 Q52 50 52 32Z" fill="#fff8f2"/><path d="M9 33 Q32 10 55 33Z" fill="#ffd9c4"/><rect x="27" y="17" width="10" height="5" rx="2.5" fill="#fff8f2"/></svg><span>Runes Kokebok</span></h1>
+  </div>
+  <div class="sok" id="sokfelt">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#6b5d55" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg>
+    <input id="q" type="search" placeholder="Søk etter rett eller ingrediens" aria-label="Søk etter rett eller ingrediens" autocomplete="off" enterkeyhint="search">
+    <button class="tom-sok skjult" id="tomsok" aria-label="Tøm søket">×</button>
+  </div>
+</div></header>
+
+<main>
+  <!-- Oppskrifter (også Favoritter) -->
+  <section class="vis wrap" id="v-oppskrifter">
+    <div class="hint skjult" id="hint">
+      <img src="icon-192.png" alt="">
+      <div id="hinttekst"><b>Legg kokeboka på Hjem-skjermen</b>Da åpnes den som en app.</div>
+      <button class="inst skjult" id="installer">Legg til</button>
+      <button id="lukkhint" aria-label="Skjul">×</button>
+    </div>
+    <div class="velkommen" id="tall"></div>
+    <h2 class="overskrift skjult" id="favtittel">Favoritter</h2>
+    <p class="ingress skjult" id="favingress">Trykk på stjernen på en oppskrift for å samle favorittene dine her.</p>
+    <div class="chips" id="chips" role="group" aria-label="Kategorier"></div>
+    <p class="teller" id="teller" aria-live="polite"></p>
+    <div class="liste" id="liste"></div>
+    <div class="tomt skjult" id="tomt"></div>
+    <p class="bunntekst" id="oppdatert"></p>
+  </section>
+
+  <section class="vis wrap skjult" id="v-tips">
+    <h2 class="overskrift">Hverdagsmat-tips</h2>
+    <p class="ingress">Små grep som gjør hverdagsmaten raskere, lettere og billigere.</p>
+    <div class="tips" id="tipsliste"></div>
+  </section>
+
+  <section class="vis wrap skjult" id="v-onsker">
+    <h2 class="overskrift">Ønskeliste</h2>
+    <p class="ingress">Retter som står for tur, men som ikke har fått en ferdig oppskrift ennå.</p>
+    <ul class="onsker" id="onskeliste"></ul>
+  </section>
+</main>
+
+<!-- Én oppskrift, vises over alt annet -->
+<article id="oppskrift" class="skjult" aria-live="polite"></article>
+
+<nav class="bunn" aria-label="Meny"><div class="inn">
+  <a href="#/" data-v="oppskrifter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7M8 11h5"/></svg>Oppskrifter</a>
+  <a href="#/favoritter" data-v="favoritter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>Favoritter</a>
+  <a href="#/tips" data-v="tips"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg>Tips</a>
+  <a href="#/onsker" data-v="onsker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Ønskeliste</a>
+</div></nav>
+
+<!-- Alt innholdet kommer fra Kokeboken og oppdateres automatisk -->
+<script src="oppskrifter.js"></script>
+<script>
+{
+const {C,CM,IL,R,TI,T,F,dato}=window.KOKEBOK;
+const $=i=>document.getElementById(i);
+const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bilde=(k,lbl,kl='')=>`<svg ${kl?`class="${kl}"`:''} viewBox="0 0 200 120" ${lbl?`role="img" aria-label="${e(lbl)}"`:'aria-hidden="true"'}>${IL[k]||''}</svg>`;
+const STJ='<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>';
+const KLOKKE='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+const PERS='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>';
+
+// ---------- Lagring på telefonen ----------
+const les=(k,s)=>{try{return JSON.parse(localStorage.getItem(k))??s}catch(_){return s}};
+const lagre=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}};
+const fav=new Set(les('kb-fav',[]));
+const avkrysset=les('kb-avkrysset',{}); // {oppskrift-id: {i:[...], s:[...]}}
+const toast=t=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),2200)};
+
+// ---------- Oversikt ----------
+const valgt=new Set();
+let visning='oppskrifter';
+const antall=id=>R.filter(r=>r.c.includes(id)).length;
+const porsj=p=>/porsjon|bit|tilbehør|forrett/i.test(p)?p:p+' porsjoner';
+const sokTekst=r=>(r.t+' '+r.d+' '+r.i.join(' ')+' '+r.c.map(c=>CM[c]?.n||'').join(' ')).toLowerCase();
+const tag=c=>CM[c]?`<span class="tag" style="--c:${CM[c].c}">${e(CM[c].n)}</span>`:'';
+const kort=r=>`<div class="kort" role="button" tabindex="0" data-id="${e(r.id)}" aria-label="${e(r.t)}">
+<div class="bilde" style="--c:${r.bg}">${bilde(r.il)}</div>
+<div class="tekst"><h3>${e(r.t)}</h3><p>${e(r.d)}</p><div class="tagger">${r.c.slice(0,3).map(tag).join('')}</div>
+<div class="meta"><span>${KLOKKE}${e(r.tid)}</span><span>${PERS}${e(porsj(r.p))}</span></div></div>
+<button class="stjerne" data-fav="${e(r.id)}" aria-pressed="${fav.has(r.id)}" aria-label="Favoritt">${STJ}</button></div>`;
+$('liste').innerHTML=R.map(kort).join('');
+const kortEl=[...document.querySelectorAll('#liste .kort')];
+const idx=Object.fromEntries(R.map(r=>[r.id,sokTekst(r)]));
+const tegnFav=()=>document.querySelectorAll('[data-fav]').forEach(b=>{const p=fav.has(b.dataset.fav);b.setAttribute('aria-pressed',p);b.querySelector('svg').setAttribute('fill',p?'currentColor':'none')});
+
+const tegnChips=()=>{$('chips').innerHTML=(valgt.size?'<button class="chip nullstill" data-k="">Vis alle ×</button>':'')+C.filter(([id])=>antall(id)).map(([id,nm,c])=>`<button class="chip" data-k="${id}" style="--c:${c}" aria-pressed="${valgt.has(id)}">${e(nm)} <i>${antall(id)}</i></button>`).join('')};
+
+const filtrer=()=>{
+  const q=$('q').value.trim().toLowerCase();
+  $('tomsok').classList.toggle('skjult',!q);
+  const ord=q.split(/\s+/).filter(Boolean);
+  let n=0;
+  for(const el of kortEl){const r=R.find(x=>x.id===el.dataset.id);
+    const ok=(visning!=='favoritter'||fav.has(r.id))&&[...valgt].every(c=>r.c.includes(c))&&ord.every(o=>idx[r.id].includes(o));
+    el.classList.toggle('skjult',!ok);if(ok)n++}
+  const navn=[...valgt].map(c=>CM[c].n).join(' + ');
+  const tot=visning==='favoritter'?fav.size:R.length;
+  $('teller').textContent=n?`${n} av ${tot} ${visning==='favoritter'?'favoritter':'oppskrifter'}${navn?' · '+navn:''}`:'';
+  const tomt=$('tomt');tomt.classList.toggle('skjult',!!n);
+  if(!n)tomt.innerHTML=`<svg viewBox="0 0 200 120" aria-hidden="true">${IL.pot||''}</svg>`+(visning==='favoritter'&&!fav.size?'Ingen favoritter ennå. Trykk på stjernen på en oppskrift du liker.':`Fant ingen oppskrifter${q?` med «${e(q)}»`:''}${navn?' i '+e(navn):''}.`);
+};
+
+const tegnTall=()=>{$('tall').innerHTML=[[R.length,'oppskrifter'],[antall('hverdag'),'hverdagsretter'],[antall('fest'),'til fest'],[F.length,'på ønskelista']].filter(x=>x[0]).map(([a,b])=>`<span><b>${a}</b>${b}</span>`).join('')};
+
+$('chips').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const k=b.dataset.k;
+  if(!k)valgt.clear();else valgt.has(k)?valgt.delete(k):valgt.add(k);
+  const x=$('chips').scrollLeft;tegnChips();$('chips').scrollLeft=x;filtrer()});
+$('q').addEventListener('input',filtrer);
+$('q').addEventListener('keydown',ev=>{if(ev.key==='Enter')ev.target.blur()});
+$('tomsok').addEventListener('click',()=>{$('q').value='';filtrer();$('q').focus()});
+
+const byttFav=id=>{fav.has(id)?fav.delete(id):fav.add(id);lagre('kb-fav',[...fav]);tegnFav();
+  toast(fav.has(id)?'Lagt til i favoritter':'Fjernet fra favoritter');if(visning==='favoritter')filtrer()};
+$('liste').addEventListener('click',ev=>{const s=ev.target.closest('[data-fav]');if(s){ev.stopPropagation();byttFav(s.dataset.fav);return}
+  const k=ev.target.closest('.kort');if(k)location.hash='#/r/'+k.dataset.id});
+$('liste').addEventListener('keydown',ev=>{if((ev.key==='Enter'||ev.key===' ')&&ev.target.classList.contains('kort')){ev.preventDefault();location.hash='#/r/'+ev.target.dataset.id}});
+
+$('tipsliste').innerHTML=T.map(([a,b,k])=>`<div class="tip"><svg viewBox="0 0 52 52" aria-hidden="true">${TI[k]||''}</svg><div><b>${e(a)}</b><p>${e(b)}</p></div></div>`).join('');
+$('onskeliste').innerHTML=F.map(([a,b],i)=>`<li><span>${i+1}</span><div><b>${e(a)}</b><small>${e(b)}</small></div></li>`).join('');
+if(dato)$('oppdatert').textContent='Kokeboka sist oppdatert '+dato+'.';
+
+// ---------- Én oppskrift ----------
+let vakeLaas=null,vilVaere=false;
+const holdVaken=async på=>{vilVaere=på;try{
+  if(på&&!vakeLaas){vakeLaas=await navigator.wakeLock.request('screen');vakeLaas.addEventListener('release',()=>{vakeLaas=null})}
+  if(!på&&vakeLaas){await vakeLaas.release();vakeLaas=null}}catch(_){}
+  const b=$('vaken');if(b)b.setAttribute('aria-pressed',vilVaere)};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&vilVaere&&!$('oppskrift').classList.contains('skjult'))holdVaken(true)});
+
+const punkter=(liste,type,st)=>{let n=0;return liste.map(x=>{if(x.startsWith('## '))return`<li class="del">${e(x.slice(3))}</li>`;const i=n++;const f=st.includes(i);
+  return type==='i'?`<li class="punkt${f?' ferdig':''}" data-t="i" data-n="${i}" role="checkbox" aria-checked="${f}" tabindex="0"><span class="boks"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span>${e(x)}</span></li>`
+  :`<li class="punkt${f?' ferdig':''}" data-t="s" data-n="${i}" role="checkbox" aria-checked="${f}" tabindex="0"><span>${e(x)}</span></li>`}).join('')};
+let fane='i';
+// Hele oppskriften som vanlig tekst (til kopiering og deling)
+const somTekst=(r,url)=>{let n=0,m=0;
+  const ing=r.i.map(x=>x.startsWith('## ')?'\n'+x.slice(3).toUpperCase():'• '+x).join('\n');
+  const steg=r.s.map(x=>x.startsWith('## ')?(m=0,'\n'+x.slice(3).toUpperCase()):(++m)+'. '+x).join('\n');
+  return [r.t.toUpperCase(),r.d,[r.tid,porsj(r.p),r.kc?r.kc+' per porsjon':''].filter(Boolean).join(' · '),
+    r.w?'OBS: '+r.w:'','INGREDIENSER'+(ing.startsWith('\n')?'':'\n')+ing,'SLIK GJØR DU'+(steg.startsWith('\n')?'':'\n')+steg,
+    r.tip?'TIPS\n'+r.tip:'','Fra Runes Kokebok'+(url?': '+url:'')].filter(Boolean).join('\n\n')};
+// Ren utskriftsside for én oppskrift (Skriv ut / Lagre som PDF)
+const skrivUt=r=>{let u=$('utskrift');if(!u){u=document.createElement('div');u.id='utskrift';document.body.append(u)}
+  const liste=(a,tag)=>{let n=0;return `<${tag}>${a.map(x=>x.startsWith('## ')?`<li class="u-del">${e(x.slice(3))}</li>`:`<li${tag==='ol'?` value="${++n}"`:''}>${e(x)}</li>`).join('')}</${tag}>`};
+  u.innerHTML=`<h1>${e(r.t)}</h1><p class="u-beskr">${e(r.d)}</p>
+  <p class="u-meta">${[r.tid,porsj(r.p),r.kc?r.kc+' per porsjon':''].filter(Boolean).map(e).join(' · ')}</p>
+  ${r.w?`<p class="u-merk"><b>OBS:</b> ${e(r.w)}</p>`:''}
+  <div class="u-kol"><div><h2>Ingredienser</h2>${liste(r.i,'ul')}</div><div><h2>Slik gjør du</h2>${liste(r.s,'ol')}</div></div>
+  ${r.tip?`<p class="u-merk"><b>Tips:</b> ${e(r.tip)}</p>`:''}
+  <p class="u-fot">Fra Runes Kokebok · ${e(location.origin+location.pathname)}</p>`;
+  const tittel=document.title;document.title=r.t+' – Runes Kokebok';
+  setTimeout(()=>{window.print();document.title=tittel},50)};
+const kopier=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(_){
+  const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.append(ta);ta.select();
+  let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();return ok}};
+const visOppskrift=id=>{
+  const r=R.find(x=>x.id===id);const el=$('oppskrift');
+  if(!r){location.replace('#/');return}
+  const st=avkrysset[id]||{i:[],s:[]};
+  const ni=r.i.filter(x=>!x.startsWith('## ')).length,ns=r.s.filter(x=>!x.startsWith('## ')).length;
+  el.style.setProperty('--c',r.bg);
+  el.innerHTML=`<div class="hode">${bilde(r.il,r.t,'ill')}
+  <div class="knapper"><button class="rund" id="tilbake" aria-label="Tilbake"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span class="fyll"></span>
+  <button class="rund" id="del" aria-label="Del oppskriften"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></button>
+  <button class="rund" data-fav="${e(r.id)}" aria-pressed="${fav.has(r.id)}" aria-label="Favoritt">${STJ}</button></div></div>
+  <div class="op"><div class="tagger">${r.c.map(tag).join('')}</div>
+  <h2 id="ot">${e(r.t)}</h2><p class="beskr">${e(r.d)}</p>
+  <div class="meta"><span>${KLOKKE}${e(r.tid)}</span><span>${PERS}${e(porsj(r.p))}</span>${r.kc?`<span>${e(r.kc)} per porsjon</span>`:''}</div>
+  <div class="handlinger"><button class="hoved" id="pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Last ned PDF</button><button class="kant" id="kopier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Kopier oppskrift</button></div>
+  ${r.w?`<p class="merk advarsel">${e(r.w)}</p>`:''}
+  ${'wakeLock' in navigator?`<button class="vaken" id="vaken" aria-pressed="${vilVaere}"><span class="bryter"></span><span><b>Hold skjermen på</b><small>Skjermen slukker ikke mens du lager mat</small></span></button>`:''}
+  <div class="faner" role="tablist"><button role="tab" data-fane="i" aria-selected="${fane==='i'}">Ingredienser (${ni})</button><button role="tab" data-fane="s" aria-selected="${fane==='s'}">Slik gjør du (${ns})</button></div>
+  <div class="kolonner">
+   <div data-panel="i" class="${fane==='i'?'aktiv':''}"><h3>Ingredienser <small>${ni} stk</small></h3><ul class="ingr">${punkter(r.i,'i',st.i)}</ul><p class="liten">Trykk på en ingrediens for å krysse den av.</p></div>
+   <div data-panel="s" class="${fane==='s'?'aktiv':''}"><h3>Slik gjør du <small>${ns} steg</small></h3><ol class="steg">${punkter(r.s,'s',st.s)}</ol><p class="liten">Trykk på et steg når det er gjort.</p></div>
+  </div>
+  ${r.tip?`<p class="merk"><b>Tips:</b> ${e(r.tip)}</p>`:''}
+  <button class="nullstill-knapp" id="nullstill">Fjern alle avkrysninger</button>
+  </div>`;
+  tegnFav();
+  el.classList.remove('skjult');el.scrollTop=0;document.body.style.overflow='hidden';
+  document.title=r.t+' · Runes Kokebok';
+};
+const lukkOppskrift=()=>{const el=$('oppskrift');if(el.classList.contains('skjult'))return;el.classList.add('skjult');el.innerHTML='';document.body.style.overflow='';document.title='Runes Kokebok';if(vakeLaas)vakeLaas.release()};
+
+$('oppskrift').addEventListener('click',async ev=>{
+  const id=(location.hash.match(/^#\/r\/(.+)$/)||[])[1];const r=R.find(x=>x.id===id);if(!r)return;
+  const t=ev.target;
+  if(t.closest('#tilbake')){history.length>1&&sessionStorage.getItem('kb-inne')?history.back():location.hash='#/';return}
+  if(t.closest('[data-fav]')){byttFav(id);return}
+  if(t.closest('#vaken')){holdVaken(!vilVaere);return}
+  if(t.closest('#pdf')){skrivUt(r);return}
+  if(t.closest('#kopier')){toast(await kopier(somTekst(r,location.href))?'Oppskriften er kopiert. Lim den inn der du vil.':'Klarte ikke å kopiere');return}
+  if(t.closest('#del')){const tekst=somTekst(r,location.href);
+    if(navigator.share){try{await navigator.share({title:r.t,text:tekst})}catch(_){}return}
+    toast(await kopier(tekst)?'Oppskriften er kopiert. Lim den inn der du vil.':'Klarte ikke å kopiere');return}
+  const fb=t.closest('[data-fane]');
+  if(fb){fane=fb.dataset.fane;document.querySelectorAll('[data-fane]').forEach(b=>b.setAttribute('aria-selected',b.dataset.fane===fane));
+    document.querySelectorAll('[data-panel]').forEach(p=>p.classList.toggle('aktiv',p.dataset.panel===fane));return}
+  if(t.closest('#nullstill')){delete avkrysset[id];lagre('kb-avkrysset',avkrysset);document.querySelectorAll('#oppskrift li.punkt').forEach(li=>{li.classList.remove('ferdig');li.setAttribute('aria-checked','false')});return}
+  const li=t.closest('li.punkt');
+  if(li){const st=avkrysset[id]||(avkrysset[id]={i:[],s:[]});const a=st[li.dataset.t],n=+li.dataset.n,p=a.indexOf(n);
+    p<0?a.push(n):a.splice(p,1);const f=p<0;li.classList.toggle('ferdig',f);li.setAttribute('aria-checked',f);
+    if(!st.i.length&&!st.s.length)delete avkrysset[id];lagre('kb-avkrysset',avkrysset)}
+});
+$('oppskrift').addEventListener('keydown',ev=>{if((ev.key===' '||ev.key==='Enter')&&ev.target.matches('li.punkt')){ev.preventDefault();ev.target.click()}});
+addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('oppskrift').classList.contains('skjult'))$('tilbake')?.click()});
+
+// ---------- Navigasjon (adressen styrer hva som vises, så tilbakeknappen virker) ----------
+const rute=()=>{
+  const h=location.hash;
+  const m=h.match(/^#\/r\/(.+)$/);
+  if(m){sessionStorage.setItem('kb-inne','1');visOppskrift(decodeURIComponent(m[1]));return}
+  lukkOppskrift();
+  let v=(h.match(/^#\/(\w+)/)||[])[1]||'oppskrifter';
+  if(CM[h.slice(1)]){valgt.clear();valgt.add(h.slice(1));v='oppskrifter'}
+  if(!['oppskrifter','favoritter','tips','onsker'].includes(v))v='oppskrifter';
+  const forrige=visning;visning=v;
+  const liste=v==='oppskrifter'||v==='favoritter';
+  $('v-oppskrifter').classList.toggle('skjult',!liste);
+  $('v-tips').classList.toggle('skjult',v!=='tips');
+  $('v-onsker').classList.toggle('skjult',v!=='onsker');
+  $('sokfelt').classList.toggle('skjult',!liste);
+  $('tall').classList.toggle('skjult',v!=='oppskrifter');
+  $('hint').classList.toggle('av',v!=='oppskrifter');
+  $('favtittel').classList.toggle('skjult',v!=='favoritter');
+  $('favingress').classList.toggle('skjult',v!=='favoritter'||fav.size>0);
+  document.querySelectorAll('nav.bunn a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(liste){tegnChips();filtrer()}
+  if(forrige!==v)scrollTo(0,0);
+};
+addEventListener('hashchange',rute);
+tegnTall();tegnFav();rute();
+
+// ---------- «Legg til på Hjem-skjerm» ----------
+const appModus=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+let installHendelse=null;
+const visHint=()=>{if(appModus||les('kb-hint-skjult',false))return;
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const mobil=ios||/android/i.test(navigator.userAgent);
+  if(!mobil&&!installHendelse)return;
+  if(ios)$('hinttekst').innerHTML='<b>Legg kokeboka på Hjem-skjermen</b>Trykk på Del-knappen <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="vertical-align:-2px"><path d="M12 3v13M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg> nederst i Safari, og velg «Legg til på Hjem-skjerm».';
+  else if(!installHendelse)$('hinttekst').innerHTML='<b>Legg kokeboka på Hjem-skjermen</b>Trykk på menyen ⋮ øverst i Chrome, og velg «Legg til på startskjermen».';
+  $('installer').classList.toggle('skjult',!installHendelse);
+  $('hint').classList.remove('skjult')};
+addEventListener('beforeinstallprompt',ev=>{ev.preventDefault();installHendelse=ev;visHint()});
+$('installer').addEventListener('click',async()=>{if(!installHendelse)return;installHendelse.prompt();await installHendelse.userChoice;installHendelse=null;$('hint').classList.add('skjult')});
+$('lukkhint').addEventListener('click',()=>{lagre('kb-hint-skjult',true);$('hint').classList.add('skjult')});
+visHint();
+
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
