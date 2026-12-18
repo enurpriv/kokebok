@@ -160,6 +160,28 @@ li.del:first-child{padding-top:0}
 .liten{font-size:14px;color:var(--mute);margin:6px 0 0}
 @media(max-width:759px){.kolonner [data-panel]:not(.aktiv){display:none}.kolonner h3{display:none}}
 @media(min-width:760px){.faner{display:none}.kolonner{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}}
+.handlinger{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.handlinger button{flex:1 1 0;justify-content:center;white-space:nowrap;min-height:48px;padding:0 12px;border-radius:999px;font-weight:800;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;border:2px solid var(--tom)}
+.handlinger svg{width:20px;height:20px}
+.handlinger .hoved{background:var(--tom);color:#fff}
+.handlinger .kant{background:var(--card);color:var(--tom)}
+#utskrift{display:none}
+@media print{
+  @page{margin:16mm}
+  body{padding:0;background:#fff;color:#000;font-size:11.5pt}
+  body>*:not(#utskrift){display:none!important}
+  #utskrift{display:block;color:#000}
+  #utskrift h1{font:800 24pt Fraunces,Georgia,serif;margin:0 0 4pt}
+  #utskrift .u-beskr{margin:0 0 6pt;color:#333}
+  #utskrift .u-meta{font-weight:700;color:#444;margin:0 0 10pt;padding-bottom:8pt;border-bottom:1.5pt solid #c8341f}
+  #utskrift .u-kol{display:grid;grid-template-columns:1fr 1.5fr;gap:18pt}
+  #utskrift h2{font:800 14pt Fraunces,Georgia,serif;color:#c8341f;margin:0 0 6pt}
+  #utskrift ul,#utskrift ol{margin:0;padding-left:16pt}
+  #utskrift li{margin-bottom:3pt;break-inside:avoid}
+  #utskrift li.u-del{list-style:none;margin:8pt 0 3pt -16pt;font-weight:800;color:#b5562e}
+  #utskrift .u-merk{border:1pt solid #ddd;border-radius:6pt;padding:6pt 9pt;margin-top:10pt;break-inside:avoid}
+  #utskrift .u-fot{margin-top:14pt;font-size:9pt;color:#777}
+}
 .toast{position:fixed;left:50%;bottom:calc(var(--tab) + var(--bunn) + 16px);transform:translateX(-50%);background:#1f1714;color:#fff8f2;padding:10px 18px;border-radius:999px;font-weight:700;z-index:60;box-shadow:0 4px 16px #0004}
 </style>
 </head>
@@ -302,6 +324,27 @@ const punkter=(liste,type,st)=>{let n=0;return liste.map(x=>{if(x.startsWith('##
   return type==='i'?`<li class="punkt${f?' ferdig':''}" data-t="i" data-n="${i}" role="checkbox" aria-checked="${f}" tabindex="0"><span class="boks"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span>${e(x)}</span></li>`
   :`<li class="punkt${f?' ferdig':''}" data-t="s" data-n="${i}" role="checkbox" aria-checked="${f}" tabindex="0"><span>${e(x)}</span></li>`}).join('')};
 let fane='i';
+// Hele oppskriften som vanlig tekst (til kopiering og deling)
+const somTekst=(r,url)=>{let n=0,m=0;
+  const ing=r.i.map(x=>x.startsWith('## ')?'\n'+x.slice(3).toUpperCase():'• '+x).join('\n');
+  const steg=r.s.map(x=>x.startsWith('## ')?(m=0,'\n'+x.slice(3).toUpperCase()):(++m)+'. '+x).join('\n');
+  return [r.t.toUpperCase(),r.d,[r.tid,porsj(r.p),r.kc?r.kc+' per porsjon':''].filter(Boolean).join(' · '),
+    r.w?'OBS: '+r.w:'','INGREDIENSER'+(ing.startsWith('\n')?'':'\n')+ing,'SLIK GJØR DU'+(steg.startsWith('\n')?'':'\n')+steg,
+    r.tip?'TIPS\n'+r.tip:'','Fra Runes Kokebok'+(url?': '+url:'')].filter(Boolean).join('\n\n')};
+// Ren utskriftsside for én oppskrift (Skriv ut / Lagre som PDF)
+const skrivUt=r=>{let u=$('utskrift');if(!u){u=document.createElement('div');u.id='utskrift';document.body.append(u)}
+  const liste=(a,tag)=>{let n=0;return `<${tag}>${a.map(x=>x.startsWith('## ')?`<li class="u-del">${e(x.slice(3))}</li>`:`<li${tag==='ol'?` value="${++n}"`:''}>${e(x)}</li>`).join('')}</${tag}>`};
+  u.innerHTML=`<h1>${e(r.t)}</h1><p class="u-beskr">${e(r.d)}</p>
+  <p class="u-meta">${[r.tid,porsj(r.p),r.kc?r.kc+' per porsjon':''].filter(Boolean).map(e).join(' · ')}</p>
+  ${r.w?`<p class="u-merk"><b>OBS:</b> ${e(r.w)}</p>`:''}
+  <div class="u-kol"><div><h2>Ingredienser</h2>${liste(r.i,'ul')}</div><div><h2>Slik gjør du</h2>${liste(r.s,'ol')}</div></div>
+  ${r.tip?`<p class="u-merk"><b>Tips:</b> ${e(r.tip)}</p>`:''}
+  <p class="u-fot">Fra Runes Kokebok · ${e(location.origin+location.pathname)}</p>`;
+  const tittel=document.title;document.title=r.t+' – Runes Kokebok';
+  setTimeout(()=>{window.print();document.title=tittel},50)};
+const kopier=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(_){
+  const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.append(ta);ta.select();
+  let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();return ok}};
 const visOppskrift=id=>{
   const r=R.find(x=>x.id===id);const el=$('oppskrift');
   if(!r){location.replace('#/');return}
@@ -315,6 +358,7 @@ const visOppskrift=id=>{
   <div class="op"><div class="tagger">${r.c.map(tag).join('')}</div>
   <h2 id="ot">${e(r.t)}</h2><p class="beskr">${e(r.d)}</p>
   <div class="meta"><span>${KLOKKE}${e(r.tid)}</span><span>${PERS}${e(porsj(r.p))}</span>${r.kc?`<span>${e(r.kc)} per porsjon</span>`:''}</div>
+  <div class="handlinger"><button class="hoved" id="pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Last ned PDF</button><button class="kant" id="kopier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Kopier oppskrift</button></div>
   ${r.w?`<p class="merk advarsel">${e(r.w)}</p>`:''}
   ${'wakeLock' in navigator?`<button class="vaken" id="vaken" aria-pressed="${vilVaere}"><span class="bryter"></span><span><b>Hold skjermen på</b><small>Skjermen slukker ikke mens du lager mat</small></span></button>`:''}
   <div class="faner" role="tablist"><button role="tab" data-fane="i" aria-selected="${fane==='i'}">Ingredienser (${ni})</button><button role="tab" data-fane="s" aria-selected="${fane==='s'}">Slik gjør du (${ns})</button></div>
@@ -337,9 +381,11 @@ $('oppskrift').addEventListener('click',async ev=>{
   if(t.closest('#tilbake')){history.length>1&&sessionStorage.getItem('kb-inne')?history.back():location.hash='#/';return}
   if(t.closest('[data-fav]')){byttFav(id);return}
   if(t.closest('#vaken')){holdVaken(!vilVaere);return}
-  if(t.closest('#del')){const url=location.href;
-    try{if(navigator.share){await navigator.share({title:r.t,text:r.t+' – fra Runes Kokebok',url});return}}catch(_){return}
-    try{await navigator.clipboard.writeText(url);toast('Lenken er kopiert')}catch(_){prompt('Kopier lenken:',url)}return}
+  if(t.closest('#pdf')){skrivUt(r);return}
+  if(t.closest('#kopier')){toast(await kopier(somTekst(r,location.href))?'Oppskriften er kopiert. Lim den inn der du vil.':'Klarte ikke å kopiere');return}
+  if(t.closest('#del')){const tekst=somTekst(r,location.href);
+    if(navigator.share){try{await navigator.share({title:r.t,text:tekst})}catch(_){}return}
+    toast(await kopier(tekst)?'Oppskriften er kopiert. Lim den inn der du vil.':'Klarte ikke å kopiere');return}
   const fb=t.closest('[data-fane]');
   if(fb){fane=fb.dataset.fane;document.querySelectorAll('[data-fane]').forEach(b=>b.setAttribute('aria-selected',b.dataset.fane===fane));
     document.querySelectorAll('[data-panel]').forEach(p=>p.classList.toggle('aktiv',p.dataset.panel===fane));return}

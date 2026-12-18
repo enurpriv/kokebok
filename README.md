@@ -9,7 +9,8 @@ Runes Kokebok som app på telefonen. Alle oppskriftene fra kokeboka, med:
 - **Oppskrift i fullskjerm:** ingredienser og fremgangsmåte i hver sin fane på mobilen. Trykk på en ingrediens eller et steg for å krysse det av mens du lager mat.
 - **Hold skjermen på:** skjermen slukker ikke mens du lager mat.
 - **Favoritter:** trykk på stjernen for å samle favorittene dine.
-- **Del:** send en oppskrift til noen med Del-knappen.
+- **Last ned PDF:** lager en ren side med bare den oppskriften, som du lagrer som PDF eller skriver ut.
+- **Kopier oppskrift** og **Del:** sender hele oppskriften som tekst (SMS, e-post, Messenger), med lenke til appen.
 - **Hverdagsmat-tips** og **ønskeliste** med retter som står for tur.
 - Kan legges på Hjem-skjermen som en app, og virker uten nett.
 
