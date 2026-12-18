@@ -11,10 +11,12 @@ Runes Kokebok som app på telefonen. Alle oppskriftene fra kokeboka, med:
 - **Favoritter:** trykk på stjernen for å samle favorittene dine.
 - **Last ned PDF:** lager en ren side med bare den oppskriften, som du lagrer som PDF eller skriver ut.
 - **Kopier oppskrift** og **Del:** sender hele oppskriften som tekst (SMS, e-post, Messenger), med lenke til appen.
-- **Hverdagsmat-tips** og **ønskeliste** med retter som står for tur.
+- **Ukemeny:** planlegg middag for i dag og de neste 11 dagene (med ukenummer). Velg oppskrift eller skriv fritt, bytt dager, merk som spist eller hoppet over, og lagre uker som maler.
+- **Handleliste:** skriv inn varer eller hent ingredienser fra en oppskrift eller hele ukemenyen, kryss av i butikken og del lista.
+- Under **Mer**: hverdagsmat-tips og ønskeliste med retter som står for tur.
 - Kan legges på Hjem-skjermen som en app, og virker uten nett.
 
-Favoritter og avkrysninger lagres bare på din egen telefon.
+Favoritter, avkrysninger, ukemeny og handleliste lagres bare på din egen telefon.
 
 ## Slik holdes den oppdatert
 Innholdet kommer fra Runes Kokebok-dokumentet hos Claude. En gang i uka henter Claude den nyeste versjonen
