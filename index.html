@@ -182,6 +182,82 @@ li.del:first-child{padding-top:0}
   #utskrift .u-merk{border:1pt solid #ddd;border-radius:6pt;padding:6pt 9pt;margin-top:10pt;break-inside:avoid}
   #utskrift .u-fot{margin-top:14pt;font-size:9pt;color:#777}
 }
+/* ---------- Ukemeny ---------- */
+.verktoy{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.verktoy button,.liten-knapp{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:800;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.verktoy svg,.liten-knapp svg{width:18px;height:18px}
+.ukenr{font:800 15px "Nunito Sans",sans-serif;color:var(--tom);text-transform:uppercase;letter-spacing:.06em;margin:18px 0 8px;display:flex;align-items:center;gap:10px}
+.ukenr::after{content:"";flex:1;height:1px;background:var(--line)}
+.dager{display:grid;gap:8px}
+.dag{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 8px 8px 10px;min-height:66px}
+.dag.idag{border:2px solid var(--saf)}
+.dato{text-align:center;line-height:1.1}
+.dato b{display:block;font:800 13px "Nunito Sans",sans-serif;text-transform:uppercase;color:var(--mute);letter-spacing:.04em}
+.dato span{font:800 22px Fraunces,serif}
+.dato small{display:block;font-size:12px;color:var(--mute);font-weight:700}
+.rett{display:flex;align-items:center;gap:10px;min-height:48px;border:0;background:none;text-align:left;padding:0;cursor:pointer;width:100%}
+.rett .mini{flex:none;width:54px;height:40px;border-radius:9px;background:var(--c);overflow:hidden;display:grid;place-items:center}
+.rett .mini svg{width:110%;height:auto}
+.rett .mini.fri{background:var(--soft);font-size:20px}
+.rett .navn{font-weight:800;font-size:16px;line-height:1.25}
+.rett .navn small{display:block;font-weight:700;font-size:13px;color:var(--mute)}
+.rett.tom .navn{color:var(--mute);font-weight:700}
+.rett.tom .mini{border:2px dashed var(--line);background:none;color:var(--mute);font-size:24px}
+.dag.hoppet .rett .navn{text-decoration:line-through;color:var(--mute)}
+.dag.hoppet .rett .mini{opacity:.45}
+.dagknapper{display:flex;gap:2px}
+.ikonknapp{width:42px;height:42px;border:0;border-radius:50%;background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--mute)}
+.ikonknapp svg{width:22px;height:22px}
+.ikonknapp.på{color:#fff;background:var(--basil)}
+.forklaring{font-size:14px;color:var(--mute);margin:14px 0 0}
+
+/* ---------- Ark (meny som glir opp nedenfra) ---------- */
+#ark{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:#1f1714aa}
+#ark .flate{background:var(--bg);width:100%;max-width:620px;max-height:86vh;overflow-y:auto;border-radius:22px 22px 0 0;padding:8px 16px calc(20px + var(--bunn));overscroll-behavior:contain}
+#ark .grep{width:44px;height:5px;border-radius:9px;background:var(--line);margin:4px auto 10px}
+#ark h3{font-size:22px;margin:0 0 4px}
+#ark .under{color:var(--mute);margin:0 0 12px;font-size:15px}
+.valg{display:grid;gap:6px;margin:0 0 10px}
+.valg button{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:6px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-align:left;font-weight:700;cursor:pointer}
+.valg button svg{flex:none;width:22px;height:22px}
+.valg button.fare{color:var(--tom)}
+.valg button .mini{flex:none;width:48px;height:34px;border-radius:8px;background:var(--c);overflow:hidden;display:grid;place-items:center}
+.valg button .mini svg{width:110%;height:auto}
+.valg button small{display:block;color:var(--mute);font-size:13px;font-weight:700}
+.arkfelt{width:100%;font:17px "Nunito Sans",sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);min-height:50px;margin:0 0 10px}
+.arkdel{font:800 13px "Nunito Sans",sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:14px 0 6px}
+.storknapp{width:100%;min-height:52px;border:0;border-radius:14px;background:var(--tom);color:#fff;font-weight:800;font-size:17px;cursor:pointer;margin-top:8px}
+.storknapp:disabled{opacity:.5}
+.velgliste{list-style:none;margin:0;padding:0}
+.velgliste li{display:flex;gap:12px;align-items:flex-start;padding:10px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.velgliste li.del{font:800 16px Fraunces,serif;color:var(--terra);cursor:default;border:0;padding:12px 4px 2px}
+
+/* ---------- Handleliste ---------- */
+.leggtil{display:flex;gap:8px;margin:0 0 14px;position:sticky;top:calc(var(--toppH,80px));z-index:4;background:var(--bg);padding:6px 0}
+.leggtil input{flex:1;font:17px "Nunito Sans",sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);min-height:50px}
+.leggtil button{flex:none;min-width:50px;min-height:50px;border:0;border-radius:14px;background:var(--tom);color:#fff;font-weight:800;font-size:15px;padding:0 16px;cursor:pointer}
+.varer{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.varer li{display:flex;align-items:center;gap:12px;padding:4px 4px 4px 14px;border-bottom:1px solid var(--line);min-height:54px}
+.varer li:last-child{border-bottom:0}
+.varer .vare{flex:1;display:flex;align-items:center;gap:12px;border:0;background:none;text-align:left;padding:8px 0;cursor:pointer;font-size:17px;min-height:46px}
+.varer .boks{flex:none;width:26px;height:26px;border:2px solid var(--basil);border-radius:8px;display:grid;place-items:center}
+.varer .boks svg{width:16px;height:16px;opacity:0}
+.varer li.av .vare{color:var(--mute);text-decoration:line-through}
+.varer li.av .boks{background:var(--basil)}
+.varer li.av .boks svg{opacity:1}
+.varer small{display:block;font-size:13px;color:var(--mute);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62vw}
+.varer .slett{width:42px;height:42px;border:0;background:none;color:var(--mute);font-size:22px;cursor:pointer;flex:none}
+.tomliste{text-align:center;color:var(--mute);padding:26px 10px;background:var(--card);border:1px dashed var(--line);border-radius:16px}
+h2.mellom{margin-top:30px}
+.velgliste .boks{flex:none;width:24px;height:24px;border:2px solid var(--basil);border-radius:7px;display:grid;place-items:center;margin-top:2px}
+.velgliste .boks svg{width:16px;height:16px;opacity:0}
+.velgliste li.valgt .boks{background:var(--basil)}
+.velgliste li.valgt .boks svg{opacity:1}
+.velgliste li[data-v]:not(.valgt) span:last-child{color:var(--mute)}
+#ark .storknapp{position:sticky;bottom:0}
+nav.bunn a{position:relative}
+nav.bunn a i{font-style:normal;position:absolute;top:6px;left:calc(50% + 6px);background:var(--tom);color:#fff;font-size:11px;min-width:19px;height:19px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
+nav.bunn a i:empty{display:none}
 .toast{position:fixed;left:50%;bottom:calc(var(--tab) + var(--bunn) + 16px);transform:translateX(-50%);background:#1f1714;color:#fff8f2;padding:10px 18px;border-radius:999px;font-weight:700;z-index:60;box-shadow:0 4px 16px #0004}
 </style>
 </head>
@@ -217,14 +293,30 @@ li.del:first-child{padding-top:0}
     <p class="bunntekst" id="oppdatert"></p>
   </section>
 
-  <section class="vis wrap skjult" id="v-tips">
-    <h2 class="overskrift">Hverdagsmat-tips</h2>
-    <p class="ingress">Små grep som gjør hverdagsmaten raskere, lettere og billigere.</p>
-    <div class="tips" id="tipsliste"></div>
+  <section class="vis wrap skjult" id="v-meny">
+    <h2 class="overskrift">Ukemeny</h2>
+    <p class="ingress">Planlegg middagene. Trykk på en dag for å velge oppskrift eller skrive fritt.</p>
+    <div class="verktoy">
+      <button id="maler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Maler</button>
+      <button id="menyhandel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h10.8L21 7H6.2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>Handle til uka</button>
+    </div>
+    <div id="menyliste"></div>
+    <p class="forklaring">Menyen lagres bare på denne telefonen.</p>
   </section>
 
-  <section class="vis wrap skjult" id="v-onsker">
-    <h2 class="overskrift">Ønskeliste</h2>
+  <section class="vis wrap skjult" id="v-handel">
+    <h2 class="overskrift">Handleliste</h2>
+    <form class="leggtil" id="leggtil" autocomplete="off"><input id="nyvare" placeholder="Legg til vare, f.eks. melk" aria-label="Ny vare" enterkeyhint="done"><button type="submit">Legg til</button></form>
+    <div id="vareliste"></div>
+    <div class="verktoy" id="handelknapper" style="margin-top:14px"></div>
+    <p class="forklaring">Lista lagres bare på denne telefonen. Trykk på en vare for å krysse den av.</p>
+  </section>
+
+  <section class="vis wrap skjult" id="v-mer">
+    <h2 class="overskrift" id="tips">Hverdagsmat-tips</h2>
+    <p class="ingress">Små grep som gjør hverdagsmaten raskere, lettere og billigere.</p>
+    <div class="tips" id="tipsliste"></div>
+    <h2 class="overskrift mellom" id="onsker">Ønskeliste</h2>
     <p class="ingress">Retter som står for tur, men som ikke har fått en ferdig oppskrift ennå.</p>
     <ul class="onsker" id="onskeliste"></ul>
   </section>
@@ -236,8 +328,9 @@ li.del:first-child{padding-top:0}
 <nav class="bunn" aria-label="Meny"><div class="inn">
   <a href="#/" data-v="oppskrifter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7M8 11h5"/></svg>Oppskrifter</a>
   <a href="#/favoritter" data-v="favoritter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>Favoritter</a>
-  <a href="#/tips" data-v="tips"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg>Tips</a>
-  <a href="#/onsker" data-v="onsker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Ønskeliste</a>
+  <a href="#/meny" data-v="meny"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7.5 14h2M11 14h2M14.5 14h2M7.5 17.5h2"/></svg>Ukemeny</a>
+  <a href="#/handel" data-v="handel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h10.8L21 7H6.2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>Handleliste<i id="handeltall"></i></a>
+  <a href="#/mer" data-v="mer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg>Mer</a>
 </div></nav>
 
 <!-- Alt innholdet kommer fra Kokeboken og oppdateres automatisk -->
@@ -359,6 +452,7 @@ const visOppskrift=id=>{
   <h2 id="ot">${e(r.t)}</h2><p class="beskr">${e(r.d)}</p>
   <div class="meta"><span>${KLOKKE}${e(r.tid)}</span><span>${PERS}${e(porsj(r.p))}</span>${r.kc?`<span>${e(r.kc)} per porsjon</span>`:''}</div>
   <div class="handlinger"><button class="hoved" id="pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Last ned PDF</button><button class="kant" id="kopier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Kopier oppskrift</button></div>
+  <div class="handlinger"><button class="kant" id="tilmeny">${IK.kal}Legg i ukemenyen</button><button class="kant" id="tilhandel">${IK.kurv}Legg i handlelista</button></div>
   ${r.w?`<p class="merk advarsel">${e(r.w)}</p>`:''}
   ${'wakeLock' in navigator?`<button class="vaken" id="vaken" aria-pressed="${vilVaere}"><span class="bryter"></span><span><b>Hold skjermen på</b><small>Skjermen slukker ikke mens du lager mat</small></span></button>`:''}
   <div class="faner" role="tablist"><button role="tab" data-fane="i" aria-selected="${fane==='i'}">Ingredienser (${ni})</button><button role="tab" data-fane="s" aria-selected="${fane==='s'}">Slik gjør du (${ns})</button></div>
@@ -382,6 +476,8 @@ $('oppskrift').addEventListener('click',async ev=>{
   if(t.closest('[data-fav]')){byttFav(id);return}
   if(t.closest('#vaken')){holdVaken(!vilVaere);return}
   if(t.closest('#pdf')){skrivUt(r);return}
+  if(t.closest('#tilmeny')){leggIMeny(r);return}
+  if(t.closest('#tilhandel')){velgIngredienser(r);return}
   if(t.closest('#kopier')){toast(await kopier(somTekst(r,location.href))?'Oppskriften er kopiert. Lim den inn der du vil.':'Klarte ikke å kopiere');return}
   if(t.closest('#del')){const tekst=somTekst(r,location.href);
     if(navigator.share){try{await navigator.share({title:r.t,text:tekst})}catch(_){}return}
@@ -398,6 +494,162 @@ $('oppskrift').addEventListener('click',async ev=>{
 $('oppskrift').addEventListener('keydown',ev=>{if((ev.key===' '||ev.key==='Enter')&&ev.target.matches('li.punkt')){ev.preventDefault();ev.target.click()}});
 addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('oppskrift').classList.contains('skjult'))$('tilbake')?.click()});
 
+// ---------- Ark: et vindu som glir opp nedenfra ----------
+const visArk=html=>{lukkArk();const a=document.createElement('div');a.id='ark';a.innerHTML=`<div class="flate" role="dialog" aria-modal="true"><div class="grep"></div>${html}</div>`;
+  a.addEventListener('click',ev=>{if(ev.target===a)lukkArk()});document.body.append(a);return a.querySelector('.flate')};
+const lukkArk=()=>$('ark')?.remove();
+addEventListener('keydown',ev=>{if(ev.key==='Escape'&&$('ark')){ev.stopImmediatePropagation();lukkArk()}},true);
+const IK={
+ sjekk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',
+ mer:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
+ opp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',
+ ned:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>',
+ blyant:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',
+ hopp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M6 18L18 6"/></svg>',
+ frem:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+ bok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>',
+ kurv:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h10.8L21 7H6.2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>',
+ kal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+ søppel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
+ del:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>'
+};
+
+// ---------- Datoer ----------
+const DAG=['Søndag','Mandag','Tirsdag','Onsdag','Torsdag','Fredag','Lørdag'];
+const MND=['jan.','feb.','mars','april','mai','juni','juli','aug.','sep.','okt.','nov.','des.'];
+const nøkkel=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const pluss=(d,n)=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);return x};
+const ukenr=d=>{const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const n=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-n);
+  const år=new Date(Date.UTC(t.getUTCFullYear(),0,1));return Math.ceil(((t-år)/864e5+1)/7)};
+const ANTALL=11; // i morgen + 10 dager
+const dagene=()=>{const i=new Date();return Array.from({length:ANTALL+1},(_,n)=>pluss(i,n))}; // i dag først
+const dagNavn=d=>{const n=Math.round((pluss(d,0)-pluss(new Date(),0))/864e5);return n===0?'I dag':n===1?'I morgen':DAG[d.getDay()]};
+const kortDato=d=>`${DAG[d.getDay()]} ${d.getDate()}. ${MND[d.getMonth()]}`;
+
+// ---------- Ukemeny-data ----------
+const meny=les('kb-meny',{}); // {'2026-12-19':{r:'id',t:'fritekst',st:'spist'|'hoppet'}}
+const fritekster=les('kb-fritekst',[]); // sist brukte fritekster
+const maler=les('kb-maler',[]); // [{navn,dager:[{r,t}]}]
+(()=>{const grense=nøkkel(pluss(new Date(),-30));for(const k in meny)if(k<grense)delete meny[k];lagre('kb-meny',meny)})();
+const lagreMeny=()=>{lagre('kb-meny',meny);tegnMeny()};
+const finnR=id=>R.find(x=>x.id===id);
+const rettNavn=m=>m?(m.r&&finnR(m.r)?finnR(m.r).t:(m.t||'')):'';
+const mini=m=>{const r=m&&m.r&&finnR(m.r);return r?`<span class="mini" style="--c:${r.bg}">${bilde(r.il)}</span>`:m&&m.t?'<span class="mini fri">🍽️</span>':'<span class="mini">+</span>'};
+
+const tegnMeny=()=>{
+  const ds=dagene();let html='',forrigeUke=null;
+  ds.forEach((d,i)=>{const k=nøkkel(d),m=meny[k],u=ukenr(d);
+    if(i===0)html+=`<div class="ukenr">I dag · uke ${u}</div><div class="dager">`;
+    else if(u!==forrigeUke)html+=`</div><div class="ukenr">Uke ${u}</div><div class="dager">`;
+    forrigeUke=u;
+    const navn=rettNavn(m);const st=m?.st||'';
+    html+=`<div class="dag${i===0?' idag':''}${st?' '+st:''}" data-k="${k}">
+      <div class="dato"><b>${DAG[d.getDay()].slice(0,3)}</b><span>${d.getDate()}</span><small>${MND[d.getMonth()]}</small></div>
+      <button class="rett${navn?'':' tom'}" data-handling="velg">${mini(m)}<span class="navn">${navn?e(navn):'Legg til middag'}${m?.r&&finnR(m.r)?`<small>${e(finnR(m.r).tid)}</small>`:''}</span></button>
+      <div class="dagknapper">${navn?`<button class="ikonknapp${st==='spist'?' på':''}" data-handling="spist" aria-label="Spist" aria-pressed="${st==='spist'}">${IK.sjekk}</button>`:''}<button class="ikonknapp" data-handling="mer" aria-label="Flere valg">${IK.mer}</button></div></div>`});
+  $('menyliste').innerHTML=html+'</div>';
+};
+const flytt=(k,retning)=>{const ds=dagene().map(nøkkel);const i=ds.indexOf(k),j=i+retning;if(j<0||j>=ds.length)return;
+  const a=meny[ds[i]],b=meny[ds[j]];if(b)meny[ds[i]]=b;else delete meny[ds[i]];if(a)meny[ds[j]]=a;else delete meny[ds[j]];lagreMeny()};
+const settDag=(k,verdi)=>{if(verdi&&verdi.t){const t=verdi.t.trim();if(!t)return;const i=fritekster.indexOf(t);if(i>=0)fritekster.splice(i,1);fritekster.unshift(t);fritekster.length=Math.min(fritekster.length,15);lagre('kb-fritekst',fritekster);verdi={t}}
+  if(verdi)meny[k]=verdi;else delete meny[k];lagreMeny()};
+
+// Velg rett for en dag: søk i oppskrifter, favoritter, tidligere fritekst
+const velgRett=k=>{const d=new Date(k+'T12:00');
+  const f=visArk(`<h3>${kortDato(d)}</h3><p class="under">Velg en oppskrift, eller skriv hva dere skal spise.</p>
+  <input class="arkfelt" id="velgsok" placeholder="Søk, eller skriv fritt (f.eks. Pizza)" autocomplete="off" enterkeyhint="done"><div id="velgres"></div>`);
+  const tegn=()=>{const q=$('velgsok').value.trim(),ql=q.toLowerCase();
+    const treff=R.filter(r=>!ql||ql.split(/\s+/).every(o=>idx[r.id].includes(o)));
+    const favR=treff.filter(r=>fav.has(r.id)),andre=treff.filter(r=>!fav.has(r.id));
+    const fri=fritekster.filter(t=>!ql||t.toLowerCase().includes(ql)).slice(0,6);
+    const knapp=r=>`<button data-r="${e(r.id)}"><span class="mini" style="--c:${r.bg}">${bilde(r.il)}</span><span>${e(r.t)}<small>${e(r.tid)}</small></span></button>`;
+    $('velgres').innerHTML=(q?`<div class="valg"><button data-t="${e(q)}"><span class="mini" style="--c:var(--soft)">✏️</span><span>Bruk «${e(q)}»<small>som fritekst</small></span></button></div>`:'')
+     +(fri.length?`<div class="arkdel">Brukt før</div><div class="valg">${fri.map(t=>`<button data-t="${e(t)}"><span class="mini" style="--c:var(--soft)">🍽️</span><span>${e(t)}</span></button>`).join('')}</div>`:'')
+     +(favR.length?`<div class="arkdel">Favoritter</div><div class="valg">${favR.map(knapp).join('')}</div>`:'')
+     +(andre.length?`<div class="arkdel">${favR.length?'Andre oppskrifter':'Oppskrifter'}</div><div class="valg">${andre.map(knapp).join('')}</div>`:'')};
+  tegn();$('velgsok').addEventListener('input',tegn);
+  $('velgsok').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.value.trim()){settDag(k,{t:ev.target.value});lukkArk();toast('Lagt i ukemenyen')}});
+  f.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+    if(b.dataset.r){settDag(k,{r:b.dataset.r});lukkArk()}else if(b.dataset.t){settDag(k,{t:b.dataset.t});lukkArk()}});
+};
+// Flere valg for en dag
+const dagValg=k=>{const m=meny[k],d=new Date(k+'T12:00'),navn=rettNavn(m),ds=dagene().map(nøkkel),i=ds.indexOf(k);
+  const f=visArk(`<h3>${kortDato(d)}</h3><p class="under">${navn?e(navn):'Ingen middag valgt ennå.'}</p><div class="valg">
+  <button data-h="velg">${IK.blyant}${navn?'Bytt middag':'Velg middag'}</button>
+  ${m?.r&&finnR(m.r)?`<button data-h="åpne">${IK.bok}Åpne oppskriften</button><button data-h="handel">${IK.kurv}Legg ingredienser i handlelista</button>`:''}
+  ${navn?`<button data-h="spist">${IK.sjekk}${m.st==='spist'?'Ikke spist likevel':'Merk som spist'}</button>
+  <button data-h="hoppet">${IK.hopp}${m.st==='hoppet'?'Angre «hoppet over»':'Hoppet over'}</button>
+  <button data-h="senere">${IK.frem}Flytt til første ledige dag</button>`:''}
+  ${i>0?`<button data-h="opp">${IK.opp}Bytt med dagen før</button>`:''}${i<ds.length-1?`<button data-h="ned">${IK.ned}Bytt med dagen etter</button>`:''}
+  ${navn?`<button data-h="fjern" class="fare">${IK.søppel}Fjern middagen</button>`:''}</div>`);
+  f.addEventListener('click',ev=>{const h=ev.target.closest('button')?.dataset.h;if(!h)return;lukkArk();
+    if(h==='velg')velgRett(k);
+    else if(h==='åpne')location.hash='#/r/'+m.r;
+    else if(h==='handel')velgIngredienser(finnR(m.r));
+    else if(h==='spist'){m.st=m.st==='spist'?'':'spist';lagreMeny()}
+    else if(h==='hoppet'){m.st=m.st==='hoppet'?'':'hoppet';lagreMeny()}
+    else if(h==='senere'){const ledig=ds.slice(1).find(x=>x>k&&!meny[x]);if(!ledig){toast('Ingen ledige dager fremover');return}
+      meny[ledig]={r:m.r,t:m.t};delete meny[k];lagreMeny();toast('Flyttet til '+kortDato(new Date(ledig+'T12:00')).toLowerCase())}
+    else if(h==='opp')flytt(k,-1);else if(h==='ned')flytt(k,1);
+    else if(h==='fjern'){delete meny[k];lagreMeny()}});
+};
+$('menyliste').addEventListener('click',ev=>{const b=ev.target.closest('[data-handling]');if(!b)return;const k=b.closest('.dag').dataset.k,h=b.dataset.handling;
+  if(h==='velg')velgRett(k);else if(h==='mer')dagValg(k);
+  else if(h==='spist'){const m=meny[k];m.st=m.st==='spist'?'':'spist';lagreMeny()}});
+// Legg en oppskrift i ukemenyen (fra oppskriftssiden)
+const leggIMeny=r=>{const ds=dagene();
+  const f=visArk(`<h3>Legg i ukemenyen</h3><p class="under">${e(r.t)}</p><div class="valg">${ds.map((d,i)=>{const k=nøkkel(d),n=rettNavn(meny[k]);
+    return `<button data-k="${k}">${IK.kal}<span>${i===0?'I dag':i===1?'I morgen':DAG[d.getDay()]} ${d.getDate()}. ${MND[d.getMonth()]}<small>${n?'Bytter ut: '+e(n):'Ledig'}</small></span></button>`}).join('')}</div>`);
+  f.addEventListener('click',ev=>{const k=ev.target.closest('button')?.dataset.k;if(!k)return;settDag(k,{r:r.id});lukkArk();toast('Lagt i ukemenyen')})};
+// Maler
+$('maler').addEventListener('click',()=>{
+  const f=visArk(`<h3>Maler</h3><p class="under">Lagre en uke du liker, og bruk den igjen senere. En mal fyller dagene fra i morgen.</p>
+  <input class="arkfelt" id="malnavn" placeholder="Navn, f.eks. Vanlig uke" autocomplete="off"><button class="storknapp" id="lagremal">Lagre de neste 7 dagene som mal</button>
+  ${maler.length?`<div class="arkdel">Lagrede maler</div><div class="valg">${maler.map((m,i)=>`<button data-bruk="${i}">${IK.kal}<span>${e(m.navn)}<small>${m.dager.map(rettNavn).filter(Boolean).slice(0,3).map(e).join(', ')}${m.dager.filter(x=>rettNavn(x)).length>3?' …':''}</small></span></button>`).join('')}</div>
+  <div class="arkdel">Slett en mal</div><div class="valg">${maler.map((m,i)=>`<button class="fare" data-slett="${i}">${IK.søppel}${e(m.navn)}</button>`).join('')}</div>`:''}`);
+  f.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+    if(b.id==='lagremal'){const navn=$('malnavn').value.trim()||'Mal '+(maler.length+1);const ds=dagene().slice(1,8).map(nøkkel);
+      if(!ds.some(k=>meny[k])){toast('Uka er tom. Legg inn noen middager først.');return}
+      maler.push({navn,dager:ds.map(k=>meny[k]?{r:meny[k].r,t:meny[k].t}:null)});lagre('kb-maler',maler);lukkArk();toast('Malen «'+navn+'» er lagret')}
+    else if(b.dataset.bruk){const m=maler[+b.dataset.bruk];const ds=dagene().slice(1).map(nøkkel);
+      m.dager.forEach((x,i)=>{if(!ds[i])return;if(x)meny[ds[i]]={r:x.r,t:x.t};else delete meny[ds[i]]});lagreMeny();lukkArk();toast('Malen «'+m.navn+'» er lagt inn')}
+    else if(b.dataset.slett){const i=+b.dataset.slett;if(b.dataset.sikker){const n=maler[i].navn;maler.splice(i,1);lagre('kb-maler',maler);lukkArk();toast('«'+n+'» er slettet')}
+      else{b.dataset.sikker='1';b.lastChild.textContent='Trykk igjen for å slette «'+maler[i].navn+'»'}}});
+});
+$('menyhandel').addEventListener('click',()=>{const rs=[...new Set(dagene().slice(0).map(d=>meny[nøkkel(d)]).filter(m=>m&&m.r&&finnR(m.r)&&m.st!=='hoppet'&&m.st!=='spist').map(m=>m.r))].map(finnR);
+  if(!rs.length){toast('Ingen oppskrifter i menyen ennå');return}velgIngredienser(rs)});
+
+// ---------- Handleliste ----------
+const handel=les('kb-handel',[]); // [{id,t,fra,av}]
+const lagreHandel=()=>{lagre('kb-handel',handel);tegnHandel()};
+const SJ='<svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
+const tegnHandel=()=>{const ikke=handel.filter(v=>!v.av),av=handel.filter(v=>v.av);
+  const li=v=>`<li class="${v.av?'av':''}" data-id="${v.id}"><button class="vare" aria-pressed="${!!v.av}"><span class="boks">${SJ}</span><span>${e(v.t)}${v.fra?`<small>${e(v.fra)}</small>`:''}</span></button><button class="slett" aria-label="Fjern">×</button></li>`;
+  $('vareliste').innerHTML=handel.length?`<ul class="varer">${[...ikke,...av].map(li).join('')}</ul>`:'<div class="tomliste">Handlelista er tom. Skriv inn en vare over, eller legg til ingredienser fra en oppskrift.</div>';
+  $('handelknapper').innerHTML=handel.length?`<button id="delhandel">${IK.del}Del lista</button>${av.length?`<button id="fjernav">${IK.sjekk}Fjern avkryssede (${av.length})</button>`:''}<button id="tomhandel">${IK.søppel}Tøm lista</button>`:'';
+  $('handeltall').textContent=ikke.length||''};
+const nyId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const leggTilVarer=(tekster,fra)=>{for(const t of tekster){const x=t.trim();if(x)handel.push({id:nyId(),t:x,fra:fra||''})}lagreHandel()};
+$('leggtil').addEventListener('submit',ev=>{ev.preventDefault();const i=$('nyvare');if(!i.value.trim())return;leggTilVarer([i.value]);i.value='';i.focus()});
+$('vareliste').addEventListener('click',ev=>{const li=ev.target.closest('li');if(!li)return;const v=handel.find(x=>x.id===li.dataset.id);if(!v)return;
+  if(ev.target.closest('.slett'))handel.splice(handel.indexOf(v),1);else v.av=!v.av;lagreHandel()});
+$('handelknapper').addEventListener('click',async ev=>{const b=ev.target.closest('button');if(!b)return;
+  if(b.id==='fjernav'){for(let i=handel.length-1;i>=0;i--)if(handel[i].av)handel.splice(i,1);lagreHandel()}
+  else if(b.id==='tomhandel'){if(b.dataset.sikker){handel.length=0;lagreHandel()}else{b.dataset.sikker='1';b.lastChild.textContent='Trykk igjen for å tømme'}}
+  else if(b.id==='delhandel'){const t='Handleliste\n\n'+handel.filter(v=>!v.av).map(v=>'☐ '+v.t).join('\n');
+    if(navigator.share){try{await navigator.share({title:'Handleliste',text:t})}catch(_){}}else toast(await kopier(t)?'Lista er kopiert':'Klarte ikke å kopiere')}});
+// Velg ingredienser fra én eller flere oppskrifter
+const velgIngredienser=rs=>{rs=[].concat(rs);
+  let html='';rs.forEach((r,ri)=>{html+=(rs.length>1?`<li class="del">${e(r.t)}</li>`:'')+r.i.map((x,ii)=>x.startsWith('## ')?`<li class="del">${e(x.slice(3))}</li>`:
+    `<li data-v="${ri}:${ii}" role="checkbox" aria-checked="true" class="valgt"><span class="boks"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span>${e(x)}</span></li>`).join('')});
+  const f=visArk(`<h3>Legg i handlelista</h3><p class="under">${rs.length>1?rs.length+' oppskrifter fra ukemenyen. ':''}Ta bort det du allerede har hjemme.</p>
+   <ul class="velgliste" id="velging">${html}</ul><button class="storknapp" id="leggvarer"></button>`);
+  const oppd=()=>{const n=f.querySelectorAll('#velging li.valgt').length;$('leggvarer').textContent=n?`Legg til ${n} ${n===1?'vare':'varer'}`:'Ingen valgt';$('leggvarer').disabled=!n};oppd();
+  f.addEventListener('click',ev=>{const li=ev.target.closest('li[data-v]');
+    if(li){const p=li.classList.toggle('valgt');li.setAttribute('aria-checked',p);oppd();return}
+    if(ev.target.closest('#leggvarer')){let n=0;for(const l of f.querySelectorAll('#velging li.valgt')){const[ri,ii]=l.dataset.v.split(':').map(Number);handel.push({id:nyId(),t:rs[ri].i[ii],fra:rs[ri].t});n++}
+      lagreHandel();lukkArk();toast(n+' '+(n===1?'vare':'varer')+' lagt i handlelista')}})};
+
 // ---------- Navigasjon (adressen styrer hva som vises, så tilbakeknappen virker) ----------
 const rute=()=>{
   const h=location.hash;
@@ -406,12 +658,13 @@ const rute=()=>{
   lukkOppskrift();
   let v=(h.match(/^#\/(\w+)/)||[])[1]||'oppskrifter';
   if(CM[h.slice(1)]){valgt.clear();valgt.add(h.slice(1));v='oppskrifter'}
-  if(!['oppskrifter','favoritter','tips','onsker'].includes(v))v='oppskrifter';
+  if(v==='tips'||v==='onsker')v='mer';
+  if(!['oppskrifter','favoritter','meny','handel','mer'].includes(v))v='oppskrifter';
   const forrige=visning;visning=v;
   const liste=v==='oppskrifter'||v==='favoritter';
   $('v-oppskrifter').classList.toggle('skjult',!liste);
-  $('v-tips').classList.toggle('skjult',v!=='tips');
-  $('v-onsker').classList.toggle('skjult',v!=='onsker');
+  for(const x of ['meny','handel','mer'])$('v-'+x).classList.toggle('skjult',v!==x);
+  if(v==='meny')tegnMeny();if(v==='handel')tegnHandel();lukkArk();
   $('sokfelt').classList.toggle('skjult',!liste);
   $('tall').classList.toggle('skjult',v!=='oppskrifter');
   $('hint').classList.toggle('av',v!=='oppskrifter');
@@ -420,9 +673,10 @@ const rute=()=>{
   document.querySelectorAll('nav.bunn a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   if(liste){tegnChips();filtrer()}
   if(forrige!==v)scrollTo(0,0);
+  document.documentElement.style.setProperty('--toppH',document.querySelector('header.topp').offsetHeight+'px');
 };
 addEventListener('hashchange',rute);
-tegnTall();tegnFav();rute();
+tegnTall();tegnFav();tegnHandel();rute();
 
 // ---------- «Legg til på Hjem-skjerm» ----------
 const appModus=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
