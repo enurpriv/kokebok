@@ -55,6 +55,9 @@ def main():
     tmp.write_text(ny, encoding="utf-8")
     antall = sjekk(tmp)
     gammel = UT.read_text(encoding="utf-8") if UT.exists() else ""
+    mangler = [b for b in sorted(set(re.findall(r"img:'([^']+)'", ny))) if not (MAPPE / b).exists()]
+    if mangler:
+        print("Mangler bilder (hent dem fra kokeboka og legg dem i samme mappe i repoet): " + " ".join(mangler))
     if gammel == ny:
         tmp.unlink()
         print(f"Ingen endringer ({antall} oppskrifter).")

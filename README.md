@@ -28,6 +28,7 @@ og alle som har appen får det neste gang de åpner den.
 | --- | --- |
 | `index.html` | Selve appen: utseende, søk, filtre, favoritter og oppskriftsvisning |
 | `oppskrifter.js` | Alle oppskriftene, kategoriene, bildene, tipsene og ønskelista (lages automatisk) |
+| `img/` | Matbildene fra kokeboka (vises i stedet for tegningen når en oppskrift har bilde) |
 | `oppdater.py` | Henter innholdet ut av kokebok-dokumentet og lager `oppskrifter.js` |
 | `manifest.json` | Navn, farge og ikon når kokeboka installeres som app |
 | `sw.js` | Gjør at appen kan installeres og brukes uten internett |
