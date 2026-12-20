@@ -258,6 +258,10 @@ h2.mellom{margin-top:30px}
 nav.bunn a{position:relative}
 nav.bunn a i{font-style:normal;position:absolute;top:6px;left:calc(50% + 6px);background:var(--tom);color:#fff;font-size:11px;min-width:19px;height:19px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
 nav.bunn a i:empty{display:none}
+img.foto{display:block;width:100%;height:100%;object-fit:cover}
+.kort .bilde{position:relative}
+.kort .bilde img.foto{position:absolute;inset:0}
+#oppskrift .hode img.ill{height:min(42vh,380px);max-width:none;max-height:none}
 .toast{position:fixed;left:50%;bottom:calc(var(--tab) + var(--bunn) + 16px);transform:translateX(-50%);background:#1f1714;color:#fff8f2;padding:10px 18px;border-radius:999px;font-weight:700;z-index:60;box-shadow:0 4px 16px #0004}
 </style>
 </head>
@@ -341,6 +345,8 @@ const {C,CM,IL,R,TI,T,F,dato}=window.KOKEBOK;
 const $=i=>document.getElementById(i);
 const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const bilde=(k,lbl,kl='')=>`<svg ${kl?`class="${kl}"`:''} viewBox="0 0 200 120" ${lbl?`role="img" aria-label="${e(lbl)}"`:'aria-hidden="true"'}>${IL[k]||''}</svg>`;
+// Bilde av retten: foto hvis kokeboka har det, ellers tegningen
+const pic=(r,lbl,kl='')=>r.img?`<img class="foto ${kl}" src="${e(r.img)}" alt="${lbl?e(lbl):''}" loading="lazy" decoding="async">`:bilde(r.il,lbl,kl);
 const STJ='<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>';
 const KLOKKE='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
 const PERS='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>';
@@ -360,7 +366,7 @@ const porsj=p=>/porsjon|bit|tilbehør|forrett/i.test(p)?p:p+' porsjoner';
 const sokTekst=r=>(r.t+' '+r.d+' '+r.i.join(' ')+' '+r.c.map(c=>CM[c]?.n||'').join(' ')).toLowerCase();
 const tag=c=>CM[c]?`<span class="tag" style="--c:${CM[c].c}">${e(CM[c].n)}</span>`:'';
 const kort=r=>`<div class="kort" role="button" tabindex="0" data-id="${e(r.id)}" aria-label="${e(r.t)}">
-<div class="bilde" style="--c:${r.bg}">${bilde(r.il)}</div>
+<div class="bilde" style="--c:${r.bg}">${pic(r)}</div>
 <div class="tekst"><h3>${e(r.t)}</h3><p>${e(r.d)}</p><div class="tagger">${r.c.slice(0,3).map(tag).join('')}</div>
 <div class="meta"><span>${KLOKKE}${e(r.tid)}</span><span>${PERS}${e(porsj(r.p))}</span></div></div>
 <button class="stjerne" data-fav="${e(r.id)}" aria-pressed="${fav.has(r.id)}" aria-label="Favoritt">${STJ}</button></div>`;
@@ -444,7 +450,7 @@ const visOppskrift=id=>{
   const st=avkrysset[id]||{i:[],s:[]};
   const ni=r.i.filter(x=>!x.startsWith('## ')).length,ns=r.s.filter(x=>!x.startsWith('## ')).length;
   el.style.setProperty('--c',r.bg);
-  el.innerHTML=`<div class="hode">${bilde(r.il,r.t,'ill')}
+  el.innerHTML=`<div class="hode">${pic(r,r.t,'ill')}
   <div class="knapper"><button class="rund" id="tilbake" aria-label="Tilbake"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span class="fyll"></span>
   <button class="rund" id="del" aria-label="Del oppskriften"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></button>
   <button class="rund" data-fav="${e(r.id)}" aria-pressed="${fav.has(r.id)}" aria-label="Favoritt">${STJ}</button></div></div>
@@ -534,7 +540,7 @@ const maler=les('kb-maler',[]); // [{navn,dager:[{r,t}]}]
 const lagreMeny=()=>{lagre('kb-meny',meny);tegnMeny()};
 const finnR=id=>R.find(x=>x.id===id);
 const rettNavn=m=>m?(m.r&&finnR(m.r)?finnR(m.r).t:(m.t||'')):'';
-const mini=m=>{const r=m&&m.r&&finnR(m.r);return r?`<span class="mini" style="--c:${r.bg}">${bilde(r.il)}</span>`:m&&m.t?'<span class="mini fri">🍽️</span>':'<span class="mini">+</span>'};
+const mini=m=>{const r=m&&m.r&&finnR(m.r);return r?`<span class="mini" style="--c:${r.bg}">${pic(r)}</span>`:m&&m.t?'<span class="mini fri">🍽️</span>':'<span class="mini">+</span>'};
 
 const tegnMeny=()=>{
   const ds=dagene();let html='',forrigeUke=null;
@@ -562,7 +568,7 @@ const velgRett=k=>{const d=new Date(k+'T12:00');
     const treff=R.filter(r=>!ql||ql.split(/\s+/).every(o=>idx[r.id].includes(o)));
     const favR=treff.filter(r=>fav.has(r.id)),andre=treff.filter(r=>!fav.has(r.id));
     const fri=fritekster.filter(t=>!ql||t.toLowerCase().includes(ql)).slice(0,6);
-    const knapp=r=>`<button data-r="${e(r.id)}"><span class="mini" style="--c:${r.bg}">${bilde(r.il)}</span><span>${e(r.t)}<small>${e(r.tid)}</small></span></button>`;
+    const knapp=r=>`<button data-r="${e(r.id)}"><span class="mini" style="--c:${r.bg}">${pic(r)}</span><span>${e(r.t)}<small>${e(r.tid)}</small></span></button>`;
     $('velgres').innerHTML=(q?`<div class="valg"><button data-t="${e(q)}"><span class="mini" style="--c:var(--soft)">✏️</span><span>Bruk «${e(q)}»<small>som fritekst</small></span></button></div>`:'')
      +(fri.length?`<div class="arkdel">Brukt før</div><div class="valg">${fri.map(t=>`<button data-t="${e(t)}"><span class="mini" style="--c:var(--soft)">🍽️</span><span>${e(t)}</span></button>`).join('')}</div>`:'')
      +(favR.length?`<div class="arkdel">Favoritter</div><div class="valg">${favR.map(knapp).join('')}</div>`:'')
