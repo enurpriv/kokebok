@@ -1,7 +1,7 @@
 // Tjenestearbeider: gjør at kokeboka kan installeres som app og brukes uten internett.
 // Den henter alltid nyeste versjon fra nettet (så nye oppskrifter kommer med en gang),
 // og bruker en lagret kopi hvis nettet mangler.
-const LAGER = "kokebok-v4";
+const LAGER = "kokebok-v5";
 const FILER = ["./", "index.html", "oppskrifter.js", "manifest.json", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(LAGER).then(c => c.addAll(FILER)));

@@ -48,6 +48,9 @@ header.topp{background:var(--tom);color:#fff8f2;padding-top:var(--top);position:
 .hjelpknapp:active{transform:scale(.94)}
 #ark .hfaner{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:4px -16px 12px;padding:0 16px}
 #ark .hfaner::-webkit-scrollbar{display:none}
+@media (min-width:600px),(hover:hover){#ark .hfaner{flex-wrap:wrap;overflow:visible}}
+#ark .hhode{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#ark .lukkx{width:40px;height:40px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);font-size:24px;line-height:1;cursor:pointer;flex:none}
 #ark .hfaner button{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;font-weight:800;font-size:14px;cursor:pointer;min-height:40px}
 #ark .hfaner button[aria-selected=true]{background:var(--tom);border-color:var(--tom);color:#fff}
 #ark .hfane h4{font:800 17px Fraunces,Georgia,serif;margin:14px 0 4px}
@@ -68,6 +71,7 @@ h2.overskrift{font-size:28px;margin:6px 0 6px}
 /* Kategorier: én rad man sveiper sidelengs */
 .chips{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 16px 10px;margin:0 -16px 6px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
+@media (hover:hover) and (min-width:700px){.chips{flex-wrap:wrap;overflow:visible;margin:0 0 6px;padding:2px 0 10px}}
 .chip{flex:none;scroll-snap-align:start;font:700 15px "Nunito Sans",sans-serif;min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--c);background:var(--card);cursor:pointer;display:inline-flex;align-items:center;gap:7px}
 .chip i{font-style:normal;font-size:13px;color:var(--mute)}
 .chip[aria-pressed=true]{background:var(--c);color:#fff}
@@ -356,7 +360,7 @@ img.foto{display:block;width:100%;height:100%;object-fit:cover}
 <script src="oppskrifter.js"></script>
 <script>
 {
-const VERSJON='1.0';
+const VERSJON='1.1';
 const {C,CM,IL,R,TI,T,F,dato,hentet}=window.KOKEBOK;
 const versjonTekst='Versjon '+VERSJON+(hentet?' · Oppskrifter hentet '+hentet:'');
 const $=i=>document.getElementById(i);
@@ -752,16 +756,16 @@ const HJELP=[
   <p><b>Android (Chrome):</b> trykk på menyen ⋮ øverst til høyre og velg «Legg til på startsiden» eller «Installer app». Noen ganger kommer knappen «Legg til» av seg selv øverst på forsiden.</p>
   <p><b>iPhone og iPad (Safari):</b> trykk på Del-knappen (firkanten med pil opp) og velg «Legg til på Hjem-skjerm».</p>
   <p>Da åpnes kokeboka som en egen app, og oppskriftene du har åpnet før kan leses uten nett.</p>
-  <h4>Nye oppskrifter</h4><p>Nye og endrede oppskrifter kommer av seg selv. Du trenger ikke gjøre noe, bare åpne appen.</p>`],
+  <h4>Nye oppskrifter</h4><p>Kokeboka sjekkes for nye og endrede oppskrifter annenhver kveld, og alt nytt kommer av seg selv. Du trenger ikke gjøre noe, bare åpne appen. Nederst på forsiden og i hjelpen ser du når oppskriftene sist ble hentet.</p>`],
  ['om','Om',()=>`<p>Runes Kokebok er en samling hjemmelagde oppskrifter for familie og venner, med bilder og tips til hverdag og fest.</p>
   <h4>Lagring</h4><p>Favoritter, avkrysninger, ukemeny, maler og handleliste lagres bare på denne telefonen eller PC-en. Ingen andre ser dem, og de sendes ingen steder. Bruker du en annen telefon, starter du med tomme lister der. Sletter du nettleserdataene, forsvinner de.</p>`]
 ];
 let hjelpFane='start';
-const visHjelp=()=>{const f=visArk(`<h3>Hjelp</h3><div class="hfaner" role="tablist">${HJELP.map(([id,navn])=>`<button role="tab" data-hf="${id}" aria-selected="${id===hjelpFane}">${navn}</button>`).join('')}</div>
+const visHjelp=()=>{const f=visArk(`<div class="hhode"><h3>Hjelp</h3><button class="lukkx" id="lukkhjelp" aria-label="Lukk hjelpen">×</button></div><div class="hfaner" role="tablist">${HJELP.map(([id,navn])=>`<button role="tab" data-hf="${id}" aria-selected="${id===hjelpFane}">${navn}</button>`).join('')}</div>
   <div class="hfane">${HJELP.find(h=>h[0]===hjelpFane)[2]()}</div>
   <p class="sig">Et Enur-program · versjon ${VERSJON}${hentet?'<br>Oppskrifter hentet '+e(hentet):''}</p>`);
   f.setAttribute('aria-label','Hjelp');
-  f.addEventListener('click',ev=>{const b=ev.target.closest('[data-hf]');if(!b)return;hjelpFane=b.dataset.hf;
+  f.addEventListener('click',ev=>{if(ev.target.closest('#lukkhjelp')){lukkArk();return}const b=ev.target.closest('[data-hf]');if(!b)return;hjelpFane=b.dataset.hf;
     f.querySelectorAll('[data-hf]').forEach(x=>x.setAttribute('aria-selected',x===b));f.querySelector('.hfane').innerHTML=HJELP.find(h=>h[0]===hjelpFane)[2]();})};
 $('hjelp').addEventListener('click',visHjelp);
 

@@ -2,7 +2,7 @@
 
 Bruk:  python3 oppdater.py <kokebok.html>
 
-Når oppskriftene er endret, lagres også tidspunktet (norsk tid), og appen viser det
+Hver gang skriptet kjøres, lagres også tidspunktet (norsk tid), og appen viser det
 ved versjonsnummeret: «Versjon 1.0 · Oppskrifter hentet 25. des. 2026 kl. 18:40».
 
 Appen (index.html) har sitt eget utseende, men alt innholdet (kategorier, oppskrifter,
@@ -81,13 +81,13 @@ def main():
     mangler = [b for b in sorted(set(re.findall(r"img:'([^']+)'", ny))) if not (MAPPE / b).exists()]
     if mangler:
         print("Mangler bilder (hent dem fra kokeboka og legg dem i samme mappe i repoet): " + " ".join(mangler))
-    if uten_tid(gammel) == ny:
-        tmp.unlink()
-        print(f"Ingen endringer ({antall} oppskrifter).")
-        return
     tmp.unlink()
+    # Hentetiden skrives hver gang, så appen viser når kokeboka sist ble sjekket.
     UT.write_text(med_tid(ny, naa()), encoding="utf-8")
-    print(f"Oppdatert: {antall} oppskrifter.")
+    if uten_tid(gammel) == ny:
+        print(f"Ingen endringer i oppskriftene ({antall} oppskrifter). Hentetiden er oppdatert.")
+    else:
+        print(f"Oppdatert: {antall} oppskrifter.")
 
 
 if __name__ == "__main__":
