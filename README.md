@@ -1,6 +1,8 @@
 # Runes Kokebok
 
 **Adresse:** https://enurpriv.github.io/kokebok/
+**Delekopi (for familie og venner):** https://kokebok.enurr.workers.dev
+**Versjon:** 1.0
 
 ## Hva programmet gjør
 Runes Kokebok som app på telefonen. Alle oppskriftene fra kokeboka, med:
@@ -15,13 +17,22 @@ Runes Kokebok som app på telefonen. Alle oppskriftene fra kokeboka, med:
 - **Handleliste:** skriv inn varer eller hent ingredienser fra en oppskrift eller hele ukemenyen, kryss av i butikken og del lista.
 - Under **Mer**: hverdagsmat-tips og ønskeliste med retter som står for tur.
 - Kan legges på Hjem-skjermen som en app, og virker uten nett.
+- **Hjelp:** den gule «?» øverst til høyre forklarer alle funksjonene, med versjonsnummer og når oppskriftene sist ble hentet.
 
 Favoritter, avkrysninger, ukemeny og handleliste lagres bare på din egen telefon.
 
 ## Slik holdes den oppdatert
-Innholdet kommer fra Runes Kokebok-dokumentet hos Claude. En gang i uka henter Claude den nyeste versjonen
-og kjører `oppdater.py`, som lager `oppskrifter.js` på nytt. Er noe nytt eller endret, legges det ut her,
-og alle som har appen får det neste gang de åpner den.
+Innholdet kommer fra Runes Kokebok-dokumentet hos Claude. Annenhver dag kl. 21:40 henter Claude den nyeste versjonen
+og kjører `oppdater.py`, som lager `oppskrifter.js` på nytt. Er noe nytt eller endret, legges det ut her sammen med
+tidspunktet for hentingen, og alle som har appen får det neste gang de åpner den.
+
+## Delekopi på Cloudflare
+`.github/workflows/del-cloudflare.yml` lager en ren kopi (bare appens filer, uten README, skript og GitHub-spor)
+og laster den opp til https://kokebok.enurr.workers.dev hver gang appen eller oppskriftene endres, og én gang i døgnet.
+Trenger hemmelighetene `CLOUDFLARE_API_TOKEN` og `CLOUDFLARE_ACCOUNT_ID` i repoet.
+
+## Versjoner
+- **1.0** (25.12.2026): versjonsnummer, gul «?»-hjelp med faner og signatur, tidspunkt for siste henting, automatisk delekopi på Cloudflare.
 
 ## Filer
 | Fil | Hva den er |
@@ -32,9 +43,10 @@ og alle som har appen får det neste gang de åpner den.
 | `oppdater.py` | Henter innholdet ut av kokebok-dokumentet og lager `oppskrifter.js` |
 | `manifest.json` | Navn, farge og ikon når kokeboka installeres som app |
 | `sw.js` | Gjør at appen kan installeres og brukes uten internett |
+| `.github/workflows/del-cloudflare.yml` | Laster delekopien opp til Cloudflare av seg selv |
 | `icon-192.png`, `icon-512.png` | App-ikonet |
 
 ## Status
-Første versjon, desember 2026.
+I bruk. Versjon 1.0, desember 2026.
 
 Del av Runes programsamling – se startsiden https://enurpriv.github.io

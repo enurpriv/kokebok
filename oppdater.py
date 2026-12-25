@@ -2,6 +2,9 @@
 
 Bruk:  python3 oppdater.py <kokebok.html>
 
+Når oppskriftene er endret, lagres også tidspunktet (norsk tid), og appen viser det
+ved versjonsnummeret: «Versjon 1.0 · Oppskrifter hentet 25. des. 2026 kl. 18:40».
+
 Appen (index.html) har sitt eget utseende, men alt innholdet (kategorier, oppskrifter,
 bilder, tips og ønskeliste) hentes fra oppskrifter.js. Når kokeboken endres, kjøres dette
 skriptet på nytt, og appen får med seg alt nytt.
@@ -9,10 +12,30 @@ skriptet på nytt, og appen får med seg alt nytt.
 import re
 import subprocess
 import sys
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 MAPPE = Path(__file__).resolve().parent
 UT = MAPPE / "oppskrifter.js"
+
+
+MND = ["jan.", "feb.", "mars", "april", "mai", "juni", "juli", "aug.", "sep.", "okt.", "nov.", "des."]
+
+
+def naa() -> str:
+    """Tidspunktet nå i norsk tid, f.eks. «25. des. 2026 kl. 18:40»."""
+    t = datetime.now(ZoneInfo("Europe/Oslo"))
+    return f"{t.day}. {MND[t.month - 1]} {t.year} kl. {t:%H:%M}"
+
+
+def uten_tid(js: str) -> str:
+    """Fjerner hentetidspunktet, så vi kan se om selve oppskriftene er endret."""
+    return re.sub(r',hentet:"[^"]*"', "", js)
+
+
+def med_tid(js: str, tid: str) -> str:
+    return js.replace("};\n})();\n", ',hentet:"' + tid + '"};\n})();\n')
 
 
 def hent_data(html: str) -> str:
@@ -58,11 +81,12 @@ def main():
     mangler = [b for b in sorted(set(re.findall(r"img:'([^']+)'", ny))) if not (MAPPE / b).exists()]
     if mangler:
         print("Mangler bilder (hent dem fra kokeboka og legg dem i samme mappe i repoet): " + " ".join(mangler))
-    if gammel == ny:
+    if uten_tid(gammel) == ny:
         tmp.unlink()
         print(f"Ingen endringer ({antall} oppskrifter).")
         return
-    tmp.replace(UT)
+    tmp.unlink()
+    UT.write_text(med_tid(ny, naa()), encoding="utf-8")
     print(f"Oppdatert: {antall} oppskrifter.")
 
 

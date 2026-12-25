@@ -43,6 +43,20 @@ header.topp{background:var(--tom);color:#fff8f2;padding-top:var(--top);position:
 .sok svg{position:absolute;left:14px;top:14px;width:20px;height:20px}
 .sok .tom-sok{position:absolute;right:6px;top:4px;width:40px;height:40px;border:0;background:none;color:#6b5d55;font-size:22px;cursor:pointer}
 
+/* ---------- Hjelp (gul ?) ---------- */
+.hjelpknapp{width:40px;height:40px;border-radius:50%;border:0;background:var(--saf);color:#1f1300;font:800 22px/1 "Nunito Sans",system-ui,sans-serif;flex:none;cursor:pointer;box-shadow:0 2px 6px #0004}
+.hjelpknapp:active{transform:scale(.94)}
+#ark .hfaner{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:4px -16px 12px;padding:0 16px}
+#ark .hfaner::-webkit-scrollbar{display:none}
+#ark .hfaner button{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;font-weight:800;font-size:14px;cursor:pointer;min-height:40px}
+#ark .hfaner button[aria-selected=true]{background:var(--tom);border-color:var(--tom);color:#fff}
+#ark .hfane h4{font:800 17px Fraunces,Georgia,serif;margin:14px 0 4px}
+#ark .hfane p,#ark .hfane li{font-size:15.5px;line-height:1.5}
+#ark .hfane p{margin:0 0 8px}
+#ark .hfane ul{margin:0 0 8px;padding-left:20px}
+#ark .hfane li{margin-bottom:4px}
+.sig{margin:18px 0 0;padding-top:10px;border-top:1px solid var(--line);text-align:right;font-weight:700;color:var(--mute);font-size:14px;letter-spacing:.02em}
+
 /* ---------- Visninger ---------- */
 .vis{padding-top:16px;padding-bottom:24px}
 .velkommen{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}
@@ -270,6 +284,7 @@ img.foto{display:block;width:100%;height:100%;object-fit:cover}
 <header class="topp"><div class="wrap">
   <div class="rad">
     <h1><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#f2b632"/><path d="M12 32 Q12 50 26 51 L38 51 Q52 50 52 32Z" fill="#fff8f2"/><path d="M9 33 Q32 10 55 33Z" fill="#ffd9c4"/><rect x="27" y="17" width="10" height="5" rx="2.5" fill="#fff8f2"/></svg><span>Runes Kokebok</span></h1>
+    <button class="hjelpknapp" id="hjelp" title="Hjelp og informasjon" aria-label="Hjelp og informasjon">?</button>
   </div>
   <div class="sok" id="sokfelt">
     <svg viewBox="0 0 24 24" fill="none" stroke="#6b5d55" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg>
@@ -341,7 +356,9 @@ img.foto{display:block;width:100%;height:100%;object-fit:cover}
 <script src="oppskrifter.js"></script>
 <script>
 {
-const {C,CM,IL,R,TI,T,F,dato}=window.KOKEBOK;
+const VERSJON='1.0';
+const {C,CM,IL,R,TI,T,F,dato,hentet}=window.KOKEBOK;
+const versjonTekst='Versjon '+VERSJON+(hentet?' · Oppskrifter hentet '+hentet:'');
 const $=i=>document.getElementById(i);
 const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const bilde=(k,lbl,kl='')=>`<svg ${kl?`class="${kl}"`:''} viewBox="0 0 200 120" ${lbl?`role="img" aria-label="${e(lbl)}"`:'aria-hidden="true"'}>${IL[k]||''}</svg>`;
@@ -409,7 +426,7 @@ $('liste').addEventListener('keydown',ev=>{if((ev.key==='Enter'||ev.key===' ')&&
 
 $('tipsliste').innerHTML=T.map(([a,b,k])=>`<div class="tip"><svg viewBox="0 0 52 52" aria-hidden="true">${TI[k]||''}</svg><div><b>${e(a)}</b><p>${e(b)}</p></div></div>`).join('');
 $('onskeliste').innerHTML=F.map(([a,b],i)=>`<li><span>${i+1}</span><div><b>${e(a)}</b><small>${e(b)}</small></div></li>`).join('');
-if(dato)$('oppdatert').textContent='Kokeboka sist oppdatert '+dato+'.';
+$('oppdatert').textContent=versjonTekst+'.';
 
 // ---------- Én oppskrift ----------
 let vakeLaas=null,vilVaere=false;
@@ -699,6 +716,54 @@ addEventListener('beforeinstallprompt',ev=>{ev.preventDefault();installHendelse=
 $('installer').addEventListener('click',async()=>{if(!installHendelse)return;installHendelse.prompt();await installHendelse.userChoice;installHendelse=null;$('hint').classList.add('skjult')});
 $('lukkhint').addEventListener('click',()=>{lagre('kb-hint-skjult',true);$('hint').classList.add('skjult')});
 visHint();
+
+// ---------- Hjelp (gul ?) ----------
+const HJELP=[
+ ['start','Kom i gang',()=>`<p>Her er alle oppskriftene i kokeboka, med bilder, ingredienser og fremgangsmåte. Bruk menyen nederst for å bytte mellom delene:</p>
+  <ul><li><b>Oppskrifter</b>: alle rettene, med søk og kategorier.</li><li><b>Favoritter</b>: rettene du har gitt stjerne.</li>
+  <li><b>Ukemeny</b>: planlegg middagene for de neste dagene.</li><li><b>Handleliste</b>: det du skal kjøpe.</li>
+  <li><b>Mer</b>: hverdagsmat-tips og ønskeliste med retter som kommer.</li></ul>
+  <p>Trykk på et kort for å åpne oppskriften. Pilen øverst til venstre (eller tilbakeknappen på telefonen) tar deg tilbake.</p>`],
+ ['finn','Finn oppskrift',()=>`<h4>Søk</h4><p>Skriv i søkefeltet øverst. Du kan søke på navnet på retten eller på en ingrediens, for eksempel «laks» eller «fløte». Flere ord gir treff som har alle ordene. Trykk × for å tømme søket.</p>
+  <h4>Kategorier</h4><p>Sveip sidelengs på knappene under tallene (Hverdagsmat, Rask, Kalorifattig og så videre). Trykk på en eller flere for å se bare de rettene. Tallet på knappen viser hvor mange retter som finnes. «Vis alle ×» fjerner valget.</p>
+  <h4>Favoritter</h4><p>Trykk på stjernen på et kort eller i oppskriften. Da havner retten under Favoritter i menyen nederst. Trykk på stjernen igjen for å fjerne den.</p>`],
+ ['oppskrift','I oppskriften',()=>`<ul>
+  <li><b>Ingredienser og Slik gjør du</b>: bytt mellom dem med fanene. På store skjermer står de side om side.</li>
+  <li><b>Kryss av</b>: trykk på en ingrediens eller et steg når den er klar. Avkrysningen huskes til neste gang. «Fjern alle avkrysninger» nederst nullstiller.</li>
+  <li><b>Hold skjermen på</b>: skjermen slukker ikke mens du lager mat. Finnes bare der telefonen støtter det.</li>
+  <li><b>Last ned PDF</b>: åpner utskrift. Velg «Lagre som PDF» for en fil, eller en skriver for papir.</li>
+  <li><b>Kopier oppskrift</b>: hele oppskriften som tekst, klar til å limes inn i en melding eller et notat.</li>
+  <li><b>Del</b> (pilen øverst til høyre): sender oppskriften som tekst med lenke, via for eksempel SMS, Messenger eller e-post.</li>
+  <li><b>Legg i ukemenyen</b>: velg hvilken dag retten skal lages.</li>
+  <li><b>Legg i handlelista</b>: velg ingrediensene du må kjøpe. Ta bort det du har hjemme.</li></ul>`],
+ ['meny','Ukemeny',()=>`<p>Ukemenyen viser i dag og elleve dager fremover, med ukenummer og dag.</p>
+  <ul><li>Trykk på en dag for å velge en oppskrift, eller skriv fritt (for eksempel «Pizza» eller «Middag hos mor»). Det du skriver fritt, foreslås igjen neste gang.</li>
+  <li>Trykk ⋯ på en dag for flere valg: bytt middag, åpne oppskriften, legg ingrediensene i handlelista, merk som hoppet over, flytt til første ledige dag, bytt med dagen før eller etter, eller fjern middagen.</li>
+  <li>Trykk ✓ når retten er spist.</li>
+  <li><b>Maler</b>: lagre de neste sju dagene som en mal du liker, og legg den inn igjen en annen uke. En mal fyller dagene fra i morgen.</li>
+  <li><b>Handle til uka</b>: henter ingrediensene fra alle oppskriftene i menyen som ikke er spist eller hoppet over.</li></ul>`],
+ ['handel','Handleliste',()=>`<ul><li>Skriv en vare i feltet og trykk «Legg til», eller hent varer fra en oppskrift eller fra ukemenyen.</li>
+  <li>Trykk på en vare for å krysse den av i butikken. Trykk igjen for å angre.</li>
+  <li>× ved en vare sletter den. «Fjern avkryssede» rydder bort det du har kjøpt.</li>
+  <li><b>Del lista</b> sender varene som tekst, for eksempel til noen som skal handle.</li>
+  <li>«Tøm lista» må trykkes to ganger, så du ikke sletter den ved et uhell.</li></ul>
+  <p>Tallet på Handleliste-knappen nederst viser hvor mange varer som gjenstår.</p>`],
+ ['app','Som app',()=>`<h4>Legg kokeboka på Hjem-skjermen</h4>
+  <p><b>Android (Chrome):</b> trykk på menyen ⋮ øverst til høyre og velg «Legg til på startsiden» eller «Installer app». Noen ganger kommer knappen «Legg til» av seg selv øverst på forsiden.</p>
+  <p><b>iPhone og iPad (Safari):</b> trykk på Del-knappen (firkanten med pil opp) og velg «Legg til på Hjem-skjerm».</p>
+  <p>Da åpnes kokeboka som en egen app, og oppskriftene du har åpnet før kan leses uten nett.</p>
+  <h4>Nye oppskrifter</h4><p>Nye og endrede oppskrifter kommer av seg selv. Du trenger ikke gjøre noe, bare åpne appen.</p>`],
+ ['om','Om',()=>`<p>Runes Kokebok er en samling hjemmelagde oppskrifter for familie og venner, med bilder og tips til hverdag og fest.</p>
+  <h4>Lagring</h4><p>Favoritter, avkrysninger, ukemeny, maler og handleliste lagres bare på denne telefonen eller PC-en. Ingen andre ser dem, og de sendes ingen steder. Bruker du en annen telefon, starter du med tomme lister der. Sletter du nettleserdataene, forsvinner de.</p>`]
+];
+let hjelpFane='start';
+const visHjelp=()=>{const f=visArk(`<h3>Hjelp</h3><div class="hfaner" role="tablist">${HJELP.map(([id,navn])=>`<button role="tab" data-hf="${id}" aria-selected="${id===hjelpFane}">${navn}</button>`).join('')}</div>
+  <div class="hfane">${HJELP.find(h=>h[0]===hjelpFane)[2]()}</div>
+  <p class="sig">Et Enur-program · versjon ${VERSJON}${hentet?'<br>Oppskrifter hentet '+e(hentet):''}</p>`);
+  f.setAttribute('aria-label','Hjelp');
+  f.addEventListener('click',ev=>{const b=ev.target.closest('[data-hf]');if(!b)return;hjelpFane=b.dataset.hf;
+    f.querySelectorAll('[data-hf]').forEach(x=>x.setAttribute('aria-selected',x===b));f.querySelector('.hfane').innerHTML=HJELP.find(h=>h[0]===hjelpFane)[2]();})};
+$('hjelp').addEventListener('click',visHjelp);
 
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
