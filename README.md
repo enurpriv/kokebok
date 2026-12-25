@@ -2,7 +2,7 @@
 
 **Adresse:** https://enurpriv.github.io/kokebok/
 **Delekopi (for familie og venner):** https://kokebok.enurr.workers.dev
-**Versjon:** 1.0
+**Versjon:** 1.1
 
 ## Hva programmet gjør
 Runes Kokebok som app på telefonen. Alle oppskriftene fra kokeboka, med:
@@ -23,8 +23,8 @@ Favoritter, avkrysninger, ukemeny og handleliste lagres bare på din egen telefo
 
 ## Slik holdes den oppdatert
 Innholdet kommer fra Runes Kokebok-dokumentet hos Claude. Annenhver dag kl. 21:40 henter Claude den nyeste versjonen
-og kjører `oppdater.py`, som lager `oppskrifter.js` på nytt. Er noe nytt eller endret, legges det ut her sammen med
-tidspunktet for hentingen, og alle som har appen får det neste gang de åpner den.
+og kjører `oppdater.py`, som lager `oppskrifter.js` på nytt. Tidspunktet for hentingen legges ut hver gang (så appen viser når kokeboka sist ble sjekket), og er noe nytt eller endret,
+kommer det med samtidig, og alle som har appen får det neste gang de åpner den.
 
 ## Delekopi på Cloudflare
 `.github/workflows/del-cloudflare.yml` lager en ren kopi (bare appens filer, uten README, skript og GitHub-spor)
@@ -32,6 +32,7 @@ og laster den opp til https://kokebok.enurr.workers.dev hver gang appen eller op
 Trenger hemmelighetene `CLOUDFLARE_API_TOKEN` og `CLOUDFLARE_ACCOUNT_ID` i repoet.
 
 ## Versjoner
+- **1.1** (25.12.2026): hjelpefanene og kategoriknappene går over flere linjer på PC, ×-knapp i hjelpen, hentetiden oppdateres ved hver sjekk.
 - **1.0** (25.12.2026): versjonsnummer, gul «?»-hjelp med faner og signatur, tidspunkt for siste henting, automatisk delekopi på Cloudflare.
 
 ## Filer
