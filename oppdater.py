@@ -44,6 +44,8 @@ def hent_data(html: str) -> str:
     if start < 0 or slutt < 0 or slutt < start:
         sys.exit("Fant ikke oppskriftsdelen i kokeboken. Har oppsettet endret seg?")
     blokk = html[start:slutt].rstrip()
+    # Lenker og tråd-id-er hos Claude brukes ikke i appen, og skal ikke ligge åpent i fila.
+    blokk = re.sub(r"https://claude\.ai/[^'\"`\s]*|cmsg_\w+", "", blokk)
     m = re.search(r'id="upd">([^<]*)<', html)
     dato = m.group(1).strip() if m else ""
     return (
