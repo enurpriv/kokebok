@@ -2,7 +2,7 @@
 
 **Adresse:** https://enurpriv.github.io/kokebok/
 **Delekopi (for familie og venner):** https://kokebok.enurr.workers.dev
-**Versjon:** 1.1
+**Versjon:** 1.3
 
 ## Hva programmet gjør
 Runes Kokebok som app på telefonen. Alle oppskriftene fra kokeboka, med:
@@ -17,7 +17,8 @@ Runes Kokebok som app på telefonen. Alle oppskriftene fra kokeboka, med:
 - **Handleliste:** skriv inn varer eller hent ingredienser fra en oppskrift eller hele ukemenyen, kryss av i butikken og del lista.
 - Under **Mer**: hverdagsmat-tips og ønskeliste med retter som står for tur.
 - Kan legges på Hjem-skjermen som en app, og virker uten nett.
-- **Hjelp:** den gule «?» øverst til høyre forklarer alle funksjonene, med versjonsnummer og når oppskriftene sist ble hentet.
+- **Hjelp:** den gule «?» øverst til høyre forklarer alle funksjonene, med versjonsnummer og når oppskriftene sist ble hentet. Fanen «Personvern» sier hva som samles inn.
+- **💬 Gi tilbakemelding** nederst i «?»-vinduet: feil, forslag, ros eller annet, med frivillig e-post. Sendes til en egen mottaker og blir en sak i et privat repo.
 
 Favoritter, avkrysninger, ukemeny og handleliste lagres bare på din egen telefon.
 
@@ -32,6 +33,7 @@ og laster den opp til https://kokebok.enurr.workers.dev hver gang appen eller op
 Trenger hemmelighetene `CLOUDFLARE_API_TOKEN` og `CLOUDFLARE_ACCOUNT_ID` i repoet.
 
 ## Versjoner
+- **1.3** (27.12.2026): knapp for tilbakemelding, hjelpefane «Personvern», og interne lenker til Claude er tatt ut av `oppskrifter.js`.
 - **1.1** (25.12.2026): hjelpefanene og kategoriknappene går over flere linjer på PC, ×-knapp i hjelpen, hentetiden oppdateres ved hver sjekk.
 - **1.0** (25.12.2026): versjonsnummer, gul «?»-hjelp med faner og signatur, tidspunkt for siste henting, automatisk delekopi på Cloudflare.
 
@@ -54,5 +56,5 @@ Del av Runes programsamling – se startsiden https://enurpriv.github.io
 
 ## Besøkstelling (fra versjon 1.2)
 Bare delekopien teller besøk, med Cloudflare Web Analytics (sidevisninger, land og type enhet, ikke hvem).
-Jobben `.github/workflows/del-cloudflare.yml` setter inn kodelinjen og en linje i hjelpen der `index.html` har merkene `telling-hjelp` og `telling-kode`.
+Jobben `.github/workflows/del-cloudflare.yml` setter inn kodelinjen og et avsnitt under «Personvern» i hjelpen der `index.html` har merkene `telling-hjelp` og `telling-kode`.
 Adressen på GitHub teller ingenting. Tom `TELLEKODE` i jobben slår tellingen av.
