@@ -51,3 +51,8 @@ Trenger hemmelighetene `CLOUDFLARE_API_TOKEN` og `CLOUDFLARE_ACCOUNT_ID` i repoe
 I bruk. Versjon 1.0, desember 2026.
 
 Del av Runes programsamling – se startsiden https://enurpriv.github.io
+
+## Besøkstelling (fra versjon 1.2)
+Bare delekopien teller besøk, med Cloudflare Web Analytics (sidevisninger, land og type enhet, ikke hvem).
+Jobben `.github/workflows/del-cloudflare.yml` setter inn kodelinjen og en linje i hjelpen der `index.html` har merkene `telling-hjelp` og `telling-kode`.
+Adressen på GitHub teller ingenting. Tom `TELLEKODE` i jobben slår tellingen av.
