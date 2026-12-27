@@ -360,7 +360,7 @@ img.foto{display:block;width:100%;height:100%;object-fit:cover}
 <script src="oppskrifter.js"></script>
 <script>
 {
-const VERSJON='1.1';
+const VERSJON='1.2';
 const {C,CM,IL,R,TI,T,F,dato,hentet}=window.KOKEBOK;
 const versjonTekst='Versjon '+VERSJON+(hentet?' · Oppskrifter hentet '+hentet:'');
 const $=i=>document.getElementById(i);
@@ -763,7 +763,7 @@ const HJELP=[
 let hjelpFane='start';
 const visHjelp=()=>{const f=visArk(`<div class="hhode"><h3>Hjelp</h3><button class="lukkx" id="lukkhjelp" aria-label="Lukk hjelpen">×</button></div><div class="hfaner" role="tablist">${HJELP.map(([id,navn])=>`<button role="tab" data-hf="${id}" aria-selected="${id===hjelpFane}">${navn}</button>`).join('')}</div>
   <div class="hfane">${HJELP.find(h=>h[0]===hjelpFane)[2]()}</div>
-  <p class="sig">Et Enur-program · versjon ${VERSJON}${hentet?'<br>Oppskrifter hentet '+e(hentet):''}</p>`);
+  <!-- telling-hjelp --><p class="sig">Et Enur-program · versjon ${VERSJON}${hentet?'<br>Oppskrifter hentet '+e(hentet):''}</p>`);
   f.setAttribute('aria-label','Hjelp');
   f.addEventListener('click',ev=>{if(ev.target.closest('#lukkhjelp')){lukkArk();return}const b=ev.target.closest('[data-hf]');if(!b)return;hjelpFane=b.dataset.hf;
     f.querySelectorAll('[data-hf]').forEach(x=>x.setAttribute('aria-selected',x===b));f.querySelector('.hfane').innerHTML=HJELP.find(h=>h[0]===hjelpFane)[2]();})};
@@ -772,5 +772,6 @@ $('hjelp').addEventListener('click',visHjelp);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
+<!-- telling-kode -->
 </body>
 </html>
