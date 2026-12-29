@@ -50,6 +50,8 @@ Trenger hemmelighetene `CLOUDFLARE_API_TOKEN` og `CLOUDFLARE_ACCOUNT_ID` i repoe
 | `icon-192.png`, `icon-512.png` | App-ikonet |
 
 ## Status
+Versjon 1.4 (29.12.2026): 👍 tommel opp ved siden av tilbakemeldingsknappen under «?». Bare programnavnet sendes, og nettleseren husker at den er gitt.
+
 I bruk. Versjon 1.0, desember 2026.
 
 Del av Runes programsamling – se startsiden https://enurpriv.github.io
