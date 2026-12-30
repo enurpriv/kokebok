@@ -2,7 +2,7 @@
 
 **Adresse:** https://enurpriv.github.io/kokebok/
 **Delekopi (for familie og venner):** https://kokebok.enurr.workers.dev
-**Versjon:** 1.5
+**Versjon:** 1.6
 
 ## Hva programmet gjør
 Runes Kokebok som app på telefonen. Alle oppskriftene fra kokeboka, med:
@@ -50,6 +50,8 @@ Trenger hemmelighetene `CLOUDFLARE_API_TOKEN` og `CLOUDFLARE_ACCOUNT_ID` i repoe
 | `icon-192.png`, `icon-512.png` | App-ikonet |
 
 ## Status
+Versjon 1.6 (30.12.2026): ny hjelpefane «Hvem står bak?», med lenke til Enurs verksted.
+
 Versjon 1.5 (30.12.2026): «Hvem har laget dette?» nederst i hjelpefanen «Personvern».
 
 Versjon 1.4 (29.12.2026): 👍 tommel opp ved siden av tilbakemeldingsknappen under «?». Bare programnavnet sendes, og nettleseren husker at den er gitt.

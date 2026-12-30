@@ -58,6 +58,7 @@ header.topp{background:var(--tom);color:#fff8f2;padding-top:var(--top);position:
 #ark .hfane p{margin:0 0 8px}
 #ark .hfane ul{margin:0 0 8px;padding-left:20px}
 #ark .hfane li{margin-bottom:4px}
+a.flere.flere{display:inline-block;margin:4px 0 8px;padding:12px 20px;border-radius:999px;background:#1f7a4c;color:#fff;font-weight:700;text-decoration:none}
 .sig{margin:18px 0 0;padding-top:10px;border-top:1px solid var(--line);text-align:right;font-weight:700;color:var(--mute);font-size:14px;letter-spacing:.02em}
 
 /* Hjelpen: bare innholdet ruller, så knappen nederst alltid er synlig */
@@ -435,7 +436,7 @@ img.foto{display:block;width:100%;height:100%;object-fit:cover}
 <script src="oppskrifter.js"></script>
 <script>
 {
-const VERSJON='1.5';
+const VERSJON='1.6';
 const {C,CM,IL,R,TI,T,F,dato,hentet}=window.KOKEBOK;
 const versjonTekst='Versjon '+VERSJON+(hentet?' · Oppskrifter hentet '+hentet:'');
 const $=i=>document.getElementById(i);
@@ -847,9 +848,13 @@ const HJELP=[
   <h4>Hvis du gir tommel opp</h4>
   <p>Da får vi vite at appen har fått én tommel opp til, og ingenting om hvem som ga den. Antallet lagres hos Cloudflare. Nettleseren din husker at du har trykket. Trykk en gang til for å ta tommelen tilbake.</p>
   <h4>Slik er det i dag</h4>
-  <p>Appen har ingen reklame og ingen innlogging, og det bruker ikke informasjonskapsler (cookies). Hvis noe av dette endrer seg, står det her.</p>
+  <p>Appen har ingen reklame og ingen innlogging, og det bruker ikke informasjonskapsler (cookies). Hvis noe av dette endrer seg, står det her.</p>`],
+ ['bak','Hvem står bak?',()=>`
   <h4>Hvem har laget dette?</h4>
-  <p>Dette er et hobbyprosjekt. Ideene er mine, og jeg bestemmer hvordan alt skal virke. Claude, en KI-assistent, tegner og skriver koden etter mine beskrivelser. Ingen programmer regnes som ferdige før jeg har prøvd dem og godkjent at de er blitt slik jeg vil ha dem.</p>`]
+  <p>Dette er et hobbyprosjekt. Ideene er mine, og jeg bestemmer hvordan alt skal virke. Claude, en KI-assistent, tegner og skriver koden etter mine beskrivelser. Ingen programmer regnes som ferdige før jeg har prøvd dem og godkjent at de er blitt slik jeg vil ha dem.</p>
+  <h4>Liker du dette programmet?</h4>
+  <p>Da finner du kanskje flere du liker i Enurs verksted. Alt er gratis, og ingenting må installeres.</p>
+  <p><a class="flere" href="https://verksted.enurr.workers.dev/" target="_blank" rel="noopener">Se flere programmer</a></p>`]
 ];
 let hjelpFane='start';
 const visHjelp=()=>{const f=visArk(`<div class="hhode"><h3>Hjelp</h3><button class="lukkx" id="lukkhjelp" aria-label="Lukk hjelpen">×</button></div><div class="hfaner" role="tablist">${HJELP.map(([id,navn])=>`<button role="tab" data-hf="${id}" aria-selected="${id===hjelpFane}">${navn}</button>`).join('')}</div>
