@@ -435,7 +435,7 @@ img.foto{display:block;width:100%;height:100%;object-fit:cover}
 <script src="oppskrifter.js"></script>
 <script>
 {
-const VERSJON='1.4';
+const VERSJON='1.5';
 const {C,CM,IL,R,TI,T,F,dato,hentet}=window.KOKEBOK;
 const versjonTekst='Versjon '+VERSJON+(hentet?' · Oppskrifter hentet '+hentet:'');
 const $=i=>document.getElementById(i);
@@ -847,7 +847,9 @@ const HJELP=[
   <h4>Hvis du gir tommel opp</h4>
   <p>Da får vi vite at appen har fått én tommel opp til, og ingenting om hvem som ga den. Antallet lagres hos Cloudflare. Nettleseren din husker at du har trykket. Trykk en gang til for å ta tommelen tilbake.</p>
   <h4>Slik er det i dag</h4>
-  <p>Appen har ingen reklame og ingen innlogging, og det bruker ikke informasjonskapsler (cookies). Hvis noe av dette endrer seg, står det her.</p>`]
+  <p>Appen har ingen reklame og ingen innlogging, og det bruker ikke informasjonskapsler (cookies). Hvis noe av dette endrer seg, står det her.</p>
+  <h4>Hvem har laget dette?</h4>
+  <p>Dette er et hobbyprosjekt. Ideene er mine, og jeg bestemmer hvordan alt skal virke. Claude, en KI-assistent, tegner og skriver koden etter mine beskrivelser. Ingen programmer regnes som ferdige før jeg har prøvd dem og godkjent at de er blitt slik jeg vil ha dem.</p>`]
 ];
 let hjelpFane='start';
 const visHjelp=()=>{const f=visArk(`<div class="hhode"><h3>Hjelp</h3><button class="lukkx" id="lukkhjelp" aria-label="Lukk hjelpen">×</button></div><div class="hfaner" role="tablist">${HJELP.map(([id,navn])=>`<button role="tab" data-hf="${id}" aria-selected="${id===hjelpFane}">${navn}</button>`).join('')}</div>
