@@ -184,6 +184,26 @@ nav.bunn a[aria-current=page] svg{transform:translateY(-1px)}
 .op .meta span{background:var(--soft);border-radius:999px;padding:5px 12px;color:var(--ink)}
 .merk{background:var(--soft);border-radius:14px;padding:12px 16px;margin-top:14px}
 .advarsel{border-left:5px solid var(--saf)}
+/* Merker og seksjoner nederst i oppskriften */
+.merker{margin-top:6px}
+.lbl{font-size:12.5px;font-weight:800;padding:2px 9px;border-radius:7px;border:1.5px solid var(--c);color:var(--ink);background:var(--card);white-space:nowrap}
+.merker.stor .lbl{font-size:14px;padding:4px 11px}
+.seksjon{margin-top:26px}
+.seksjon>h3{font-size:22px;color:var(--tom);margin:0 0 10px}
+.topptips{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+@media (min-width:700px){.topptips{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}}
+.topptips li{background:var(--soft);border-radius:14px;padding:12px 14px;border-left:5px solid var(--saf)}
+.topptips b{display:block;font-family:Fraunces,Georgia,serif;font-size:17px;margin-bottom:2px}
+details.flere{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 14px}
+details.flere summary{cursor:pointer;font-weight:800;padding:12px 0;color:var(--tom);list-style-position:outside}
+.tipsgrupper{display:grid;gap:6px 22px;padding-bottom:10px}
+@media (min-width:700px){.tipsgrupper{grid-template-columns:1fr 1fr}}
+.tipsgrupper h4{font:800 16px Fraunces,Georgia,serif;margin:8px 0 4px}
+.tipsgrupper ul,.varianter,.erfaringer,.kilder ul{margin:0;padding-left:20px}
+.tipsgrupper li,.varianter li,.erfaringer li,.kilder li{margin-bottom:6px}
+.kilder{background:var(--soft);border-radius:14px;padding:12px 16px;font-size:15.5px}
+.kilder p{margin:0 0 8px}.kilder p:last-child{margin-bottom:0}
+.kilder a,a.rl{color:var(--tom);font-weight:700}
 .vaken{display:flex;align-items:center;gap:12px;margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;cursor:pointer;width:100%;text-align:left}
 .vaken .bryter{flex:none;width:50px;height:30px;border-radius:999px;background:var(--line);position:relative;transition:background .2s}
 .vaken .bryter::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:left .2s}
@@ -235,6 +255,8 @@ li.del:first-child{padding-top:0}
   #utskrift li{margin-bottom:3pt;break-inside:avoid}
   #utskrift li.u-del{list-style:none;margin:8pt 0 3pt -16pt;font-weight:800;color:#b5562e}
   #utskrift .u-merk{border:1pt solid #ddd;border-radius:6pt;padding:6pt 9pt;margin-top:10pt;break-inside:avoid}
+  #utskrift .u-pre{white-space:pre-line;margin:3pt 0 0}
+  #utskrift .u-merk ul{margin:3pt 0 0;padding-left:14pt}
   #utskrift .u-fot{margin-top:14pt;font-size:9pt;color:#777}
 }
 /* ---------- Ukemeny ---------- */
@@ -436,8 +458,9 @@ img.foto{display:block;width:100%;height:100%;object-fit:cover}
 <script src="oppskrifter.js"></script>
 <script>
 {
-const VERSJON='1.6';
+const VERSJON='1.7';
 const {C,CM,IL,R,TI,T,F,dato,hentet}=window.KOKEBOK;
+const OP=window.KOKEBOK.OP||{},ST=window.KOKEBOK.ST||{},BR=window.KOKEBOK.BR||{};
 const versjonTekst='Versjon '+VERSJON+(hentet?' · Oppskrifter hentet '+hentet:'');
 const $=i=>document.getElementById(i);
 const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -460,11 +483,18 @@ const valgt=new Set();
 let visning='oppskrifter';
 const antall=id=>R.filter(r=>r.c.includes(id)).length;
 const porsj=p=>/porsjon|bit|tilbehør|forrett/i.test(p)?p:p+' porsjoner';
-const sokTekst=r=>(r.t+' '+r.d+' '+r.i.join(' ')+' '+r.c.map(c=>CM[c]?.n||'').join(' ')).toLowerCase();
+const sokTekst=r=>(r.t+' '+tx(r.d)+' '+tx(r.i.join(' '))+' '+(OP[r.o]?.[0]||'')+' '+(ST[r.st]?.[0]||'')+' '+r.c.map(c=>CM[c]?.n||'').join(' ')).toLowerCase();
 const tag=c=>CM[c]?`<span class="tag" style="--c:${CM[c].c}">${e(CM[c].n)}</span>`:'';
+// Lenker mellom oppskrifter skrives [[id]] eller [[id|tekst]] i kokeboka
+const RL=/\[\[([\w-]+)(?:\|([^\]]+))?\]\]/g;
+const rnavn=(id,t)=>t||(R.find(x=>x.id===id)||{}).t||id;
+const tx=v=>v?String(v).replace(RL,(_,id,t)=>rnavn(id,t)):'';
+const lk=v=>{if(!v)return'';let o='',i=0;String(v).replace(RL,(m,id,t,at)=>{o+=e(String(v).slice(i,at))+(R.some(x=>x.id===id)?`<a href="#/r/${e(id)}" class="rl">${e(rnavn(id,t))}</a>`:e(rnavn(id,t)));i=at+m.length});return o+e(String(v).slice(i))};
+// Merker: hvor oppskriften kommer fra (o) og om den er testet (st)
+const merker=r=>(OP[r.o]?`<span class="lbl" style="--c:${OP[r.o][2]}">${e(OP[r.o][0])}</span>`:'')+(ST[r.st]?`<span class="lbl" style="--c:${ST[r.st][1]}">${r.st==='ok'?'✓ ':''}${e(ST[r.st][0]+(r.sd&&r.st!=='ny'&&r.st!=='ukjent'?' '+r.sd:''))}</span>`:'');
 const kort=r=>`<div class="kort" role="button" tabindex="0" data-id="${e(r.id)}" aria-label="${e(r.t)}">
 <div class="bilde" style="--c:${r.bg}">${pic(r)}</div>
-<div class="tekst"><h3>${e(r.t)}</h3><p>${e(r.d)}</p><div class="tagger">${r.c.slice(0,3).map(tag).join('')}</div>
+<div class="tekst"><h3>${e(r.t)}</h3><p>${e(tx(r.d))}</p><div class="tagger">${r.c.slice(0,3).map(tag).join('')}</div>${r.o||r.st?`<div class="tagger merker">${merker(r)}</div>`:''}
 <div class="meta"><span>${KLOKKE}${e(r.tid)}</span><span>${PERS}${e(porsj(r.p))}</span></div></div>
 <button class="stjerne" data-fav="${e(r.id)}" aria-pressed="${fav.has(r.id)}" aria-label="Favoritt">${STJ}</button></div>`;
 $('liste').innerHTML=R.map(kort).join('');
@@ -517,24 +547,41 @@ const holdVaken=async på=>{vilVaere=på;try{
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&vilVaere&&!$('oppskrift').classList.contains('skjult'))holdVaken(true)});
 
 const punkter=(liste,type,st)=>{let n=0;return liste.map(x=>{if(x.startsWith('## '))return`<li class="del">${e(x.slice(3))}</li>`;const i=n++;const f=st.includes(i);
-  return type==='i'?`<li class="punkt${f?' ferdig':''}" data-t="i" data-n="${i}" role="checkbox" aria-checked="${f}" tabindex="0"><span class="boks"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span>${e(x)}</span></li>`
-  :`<li class="punkt${f?' ferdig':''}" data-t="s" data-n="${i}" role="checkbox" aria-checked="${f}" tabindex="0"><span>${e(x)}</span></li>`}).join('')};
+  return type==='i'?`<li class="punkt${f?' ferdig':''}" data-t="i" data-n="${i}" role="checkbox" aria-checked="${f}" tabindex="0"><span class="boks"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span>${lk(x)}</span></li>`
+  :`<li class="punkt${f?' ferdig':''}" data-t="s" data-n="${i}" role="checkbox" aria-checked="${f}" tabindex="0"><span>${lk(x)}</span></li>`}).join('')};
+// Tips: de viktigste øverst, resten gruppert bak «Vis flere tips». Gamle oppskrifter har bare ett tips-avsnitt.
+const tipsHtml=r=>{if(!r.tips)return r.tip?`<div class="seksjon"><h3>Tips</h3><p class="merk">${lk(r.tip)}</p></div>`:'';
+  const g=r.tips.g||[],m=g.reduce((a,x)=>a+x.p.length,0);
+  return `<div class="seksjon"><h3>Tips</h3><ul class="topptips">${(r.tips.top||[]).map(x=>`<li><b>${e(x.k)}</b><span>${lk(x.v)}</span></li>`).join('')}</ul>
+  ${m?`<details class="flere"><summary>Vis ${m} tips til: ${e(g.map(x=>x.h.toLowerCase()).join(', '))}</summary><div class="tipsgrupper">${g.map(x=>`<div><h4>${e(x.h)}</h4><ul>${x.p.map(y=>`<li><b>${e(y.k)}:</b> ${lk(y.v)}</li>`).join('')}</ul></div>`).join('')}</div></details>`:''}</div>`};
+const varianterHtml=r=>r.u&&r.u.length?`<div class="seksjon"><h3>${e(r.ul||'Varianter')}</h3><ul class="varianter">${r.u.map(x=>`<li>${lk(x)}</li>`).join('')}</ul></div>`:'';
+const erfaringerHtml=r=>r.er&&r.er.length?`<div class="seksjon"><h3>Våre erfaringer</h3><ul class="erfaringer">${r.er.map(x=>`<li><b>${e(x.d)}:</b> ${lk(x.v)}</li>`).join('')}</ul></div>`:'';
+const kildeHtml=r=>{if(!OP[r.o]&&!r.k&&!r.bi)return'';
+  return `<div class="seksjon"><h3>Opphav og kilder</h3><div class="kilder">${OP[r.o]?`<p><b>${e(OP[r.o][0])}.</b> ${e(OP[r.o][1])}</p>`:''}
+  ${r.k?`<ul>${r.k.map(x=>`<li><b>${x.l?`<a href="${e(x.l)}" target="_blank" rel="noopener">${e(x.n)}</a>`:e(x.n)}</b>${BR[x.b]?` (${e(BR[x.b])})`:''}${x.v?': '+lk(x.v):''}</li>`).join('')}</ul>`:''}
+  ${(r.an||[]).map(x=>`<p><b>Anslag:</b> ${lk(x)}</p>`).join('')}${r.bi?`<p><b>Bilde:</b> ${e(r.bi)}</p>`:''}${r.fn?`<p><b>Neste steg:</b> ${e(r.fn)}</p>`:''}</div></div>`};
+// Tips, varianter og kilder som ren tekst (kopi, deling og PDF)
+const tipsTekst=r=>r.tips?[...(r.tips.top||[]).map(x=>'• '+x.k+': '+tx(x.v)),...(r.tips.g||[]).flatMap(g=>['',g.h.toUpperCase(),...g.p.map(y=>'• '+y.k+': '+tx(y.v))])].join('\n'):tx(r.tip);
+const kildeTekst=r=>[OP[r.o]?OP[r.o][0]+'.':'',...(r.k||[]).map(x=>x.n+(BR[x.b]?' ('+BR[x.b]+')':'')+(x.l?' '+x.l:'')+(x.v?': '+tx(x.v):'')),r.bi?'Bilde: '+r.bi:''].filter(Boolean).join('\n');
 let fane='i';
 // Hele oppskriften som vanlig tekst (til kopiering og deling)
 const somTekst=(r,url)=>{let n=0,m=0;
-  const ing=r.i.map(x=>x.startsWith('## ')?'\n'+x.slice(3).toUpperCase():'• '+x).join('\n');
-  const steg=r.s.map(x=>x.startsWith('## ')?(m=0,'\n'+x.slice(3).toUpperCase()):(++m)+'. '+x).join('\n');
-  return [r.t.toUpperCase(),r.d,[r.tid,porsj(r.p),r.kc?r.kc+' per porsjon':''].filter(Boolean).join(' · '),
-    r.w?'OBS: '+r.w:'','INGREDIENSER'+(ing.startsWith('\n')?'':'\n')+ing,'SLIK GJØR DU'+(steg.startsWith('\n')?'':'\n')+steg,
-    r.tip?'TIPS\n'+r.tip:'','Fra Runes Kokebok'+(url?': '+url:'')].filter(Boolean).join('\n\n')};
+  const ing=r.i.map(x=>x.startsWith('## ')?'\n'+x.slice(3).toUpperCase():'• '+tx(x)).join('\n');
+  const steg=r.s.map(x=>x.startsWith('## ')?(m=0,'\n'+x.slice(3).toUpperCase()):(++m)+'. '+tx(x)).join('\n');
+  const tt=tipsTekst(r),kt=kildeTekst(r);
+  return [r.t.toUpperCase(),tx(r.d),[r.tid,porsj(r.p),r.kc?r.kc+' per porsjon':''].filter(Boolean).join(' · '),
+    r.w?'OBS: '+tx(r.w):'','INGREDIENSER'+(ing.startsWith('\n')?'':'\n')+ing,'SLIK GJØR DU'+(steg.startsWith('\n')?'':'\n')+steg,
+    tt?'TIPS\n'+tt:'',r.u&&r.u.length?(r.ul||'Varianter').toUpperCase()+'\n'+r.u.map(x=>'• '+tx(x)).join('\n'):'',kt?'OPPHAV OG KILDER\n'+kt:'','Fra Runes Kokebok'+(url?': '+url:'')].filter(Boolean).join('\n\n')};
 // Ren utskriftsside for én oppskrift (Skriv ut / Lagre som PDF)
 const skrivUt=r=>{let u=$('utskrift');if(!u){u=document.createElement('div');u.id='utskrift';document.body.append(u)}
-  const liste=(a,tag)=>{let n=0;return `<${tag}>${a.map(x=>x.startsWith('## ')?`<li class="u-del">${e(x.slice(3))}</li>`:`<li${tag==='ol'?` value="${++n}"`:''}>${e(x)}</li>`).join('')}</${tag}>`};
-  u.innerHTML=`<h1>${e(r.t)}</h1><p class="u-beskr">${e(r.d)}</p>
+  const liste=(a,tag)=>{let n=0;return `<${tag}>${a.map(x=>x.startsWith('## ')?`<li class="u-del">${e(x.slice(3))}</li>`:`<li${tag==='ol'?` value="${++n}"`:''}>${e(tx(x))}</li>`).join('')}</${tag}>`};
+  u.innerHTML=`<h1>${e(r.t)}</h1><p class="u-beskr">${e(tx(r.d))}</p>
   <p class="u-meta">${[r.tid,porsj(r.p),r.kc?r.kc+' per porsjon':''].filter(Boolean).map(e).join(' · ')}</p>
-  ${r.w?`<p class="u-merk"><b>OBS:</b> ${e(r.w)}</p>`:''}
+  ${r.w?`<p class="u-merk"><b>OBS:</b> ${e(tx(r.w))}</p>`:''}
   <div class="u-kol"><div><h2>Ingredienser</h2>${liste(r.i,'ul')}</div><div><h2>Slik gjør du</h2>${liste(r.s,'ol')}</div></div>
-  ${r.tip?`<p class="u-merk"><b>Tips:</b> ${e(r.tip)}</p>`:''}
+  ${tipsTekst(r)?`<div class="u-merk"><b>Tips</b><p class="u-pre">${e(tipsTekst(r))}</p></div>`:''}
+  ${r.u&&r.u.length?`<div class="u-merk"><b>${e(r.ul||'Varianter')}</b><ul>${r.u.map(x=>`<li>${e(tx(x))}</li>`).join('')}</ul></div>`:''}
+  ${kildeTekst(r)?`<div class="u-merk"><b>Opphav og kilder</b><p class="u-pre">${e(kildeTekst(r))}</p></div>`:''}
   <p class="u-fot">Fra Runes Kokebok · ${e(location.origin+location.pathname)}</p>`;
   const tittel=document.title;document.title=r.t+' – Runes Kokebok';
   setTimeout(()=>{window.print();document.title=tittel},50)};
@@ -552,18 +599,18 @@ const visOppskrift=id=>{
   <button class="rund" id="del" aria-label="Del oppskriften"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></button>
   <button class="rund" data-fav="${e(r.id)}" aria-pressed="${fav.has(r.id)}" aria-label="Favoritt">${STJ}</button></div></div>
   <div class="op"><div class="tagger">${r.c.map(tag).join('')}</div>
-  <h2 id="ot">${e(r.t)}</h2><p class="beskr">${e(r.d)}</p>
+  <h2 id="ot">${e(r.t)}</h2><p class="beskr">${lk(r.d)}</p>${r.o||r.st?`<div class="tagger merker stor">${merker(r)}</div>`:''}
   <div class="meta"><span>${KLOKKE}${e(r.tid)}</span><span>${PERS}${e(porsj(r.p))}</span>${r.kc?`<span>${e(r.kc)} per porsjon</span>`:''}</div>
   <div class="handlinger"><button class="hoved" id="pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Last ned PDF</button><button class="kant" id="kopier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Kopier oppskrift</button></div>
   <div class="handlinger"><button class="kant" id="tilmeny">${IK.kal}Legg i ukemenyen</button><button class="kant" id="tilhandel">${IK.kurv}Legg i handlelista</button></div>
-  ${r.w?`<p class="merk advarsel">${e(r.w)}</p>`:''}
+  ${r.w?`<p class="merk advarsel">${lk(r.w)}</p>`:''}
   ${'wakeLock' in navigator?`<button class="vaken" id="vaken" aria-pressed="${vilVaere}"><span class="bryter"></span><span><b>Hold skjermen på</b><small>Skjermen slukker ikke mens du lager mat</small></span></button>`:''}
   <div class="faner" role="tablist"><button role="tab" data-fane="i" aria-selected="${fane==='i'}">Ingredienser (${ni})</button><button role="tab" data-fane="s" aria-selected="${fane==='s'}">Slik gjør du (${ns})</button></div>
   <div class="kolonner">
    <div data-panel="i" class="${fane==='i'?'aktiv':''}"><h3>Ingredienser <small>${ni} stk</small></h3><ul class="ingr">${punkter(r.i,'i',st.i)}</ul><p class="liten">Trykk på en ingrediens for å krysse den av.</p></div>
    <div data-panel="s" class="${fane==='s'?'aktiv':''}"><h3>Slik gjør du <small>${ns} steg</small></h3><ol class="steg">${punkter(r.s,'s',st.s)}</ol><p class="liten">Trykk på et steg når det er gjort.</p></div>
   </div>
-  ${r.tip?`<p class="merk"><b>Tips:</b> ${e(r.tip)}</p>`:''}
+  ${tipsHtml(r)}${varianterHtml(r)}${erfaringerHtml(r)}${kildeHtml(r)}
   <button class="nullstill-knapp" id="nullstill">Fjern alle avkrysninger</button>
   </div>`;
   tegnFav();
@@ -575,6 +622,7 @@ const lukkOppskrift=()=>{const el=$('oppskrift');if(el.classList.contains('skjul
 $('oppskrift').addEventListener('click',async ev=>{
   const id=(location.hash.match(/^#\/r\/(.+)$/)||[])[1];const r=R.find(x=>x.id===id);if(!r)return;
   const t=ev.target;
+  if(t.closest('a'))return; // lenker (til en annen oppskrift eller en kilde) skal bare åpnes
   if(t.closest('#tilbake')){history.length>1&&sessionStorage.getItem('kb-inne')?history.back():location.hash='#/';return}
   if(t.closest('[data-fav]')){byttFav(id);return}
   if(t.closest('#vaken')){holdVaken(!vilVaere);return}
@@ -806,7 +854,12 @@ const HJELP=[
   <p>Trykk på et kort for å åpne oppskriften. Pilen øverst til venstre (eller tilbakeknappen på telefonen) tar deg tilbake.</p>`],
  ['finn','Finn oppskrift',()=>`<h4>Søk</h4><p>Skriv i søkefeltet øverst. Du kan søke på navnet på retten eller på en ingrediens, for eksempel «laks» eller «fløte». Flere ord gir treff som har alle ordene. Trykk × for å tømme søket.</p>
   <h4>Kategorier</h4><p>Sveip sidelengs på knappene under tallene (Hverdagsmat, Rask, Kalorifattig og så videre). Trykk på en eller flere for å se bare de rettene. Tallet på knappen viser hvor mange retter som finnes. «Vis alle ×» fjerner valget.</p>
-  <h4>Favoritter</h4><p>Trykk på stjernen på et kort eller i oppskriften. Da havner retten under Favoritter i menyen nederst. Trykk på stjernen igjen for å fjerne den.</p>`],
+  <h4>Favoritter</h4><p>Trykk på stjernen på et kort eller i oppskriften. Da havner retten under Favoritter i menyen nederst. Trykk på stjernen igjen for å fjerne den.</p>
+  <h4>Merkene på oppskriftene</h4><p>Under kategoriene ser du hvor oppskriften kommer fra:</p>
+  <ul>${Object.values(OP).map(([n,f,c])=>`<li><span class="lbl" style="--c:${c}">${e(n)}</span> ${e(f)}</li>`).join('')}</ul>
+  <p>Og om den er prøvd:</p>
+  <ul>${[...new Map(Object.values(ST).map(x=>[x[0],x])).values()].map(([n,c])=>`<li><span class="lbl" style="--c:${c}">${e(n)}</span></li>`).join('')}</ul>
+  <p>Du kan søke på merkene også, for eksempel «ikke testet» eller «privat».</p>`],
  ['oppskrift','I oppskriften',()=>`<ul>
   <li><b>Ingredienser og Slik gjør du</b>: bytt mellom dem med fanene. På store skjermer står de side om side.</li>
   <li><b>Kryss av</b>: trykk på en ingrediens eller et steg når den er klar. Avkrysningen huskes til neste gang. «Fjern alle avkrysninger» nederst nullstiller.</li>
@@ -815,7 +868,13 @@ const HJELP=[
   <li><b>Kopier oppskrift</b>: hele oppskriften som tekst, klar til å limes inn i en melding eller et notat.</li>
   <li><b>Del</b> (pilen øverst til høyre): sender oppskriften som tekst med lenke, via for eksempel SMS, Messenger eller e-post.</li>
   <li><b>Legg i ukemenyen</b>: velg hvilken dag retten skal lages.</li>
-  <li><b>Legg i handlelista</b>: velg ingrediensene du må kjøpe. Ta bort det du har hjemme.</li></ul>`],
+  <li><b>Legg i handlelista</b>: velg ingrediensene du må kjøpe. Ta bort det du har hjemme.</li></ul>
+  <h4>Nederst i oppskriften</h4><ul>
+  <li><b>Tips</b>: de viktigste først. Trykk «Vis … tips» for resten, sortert etter tema.</li>
+  <li><b>Varianter</b>, tilbehør eller gode råd, når oppskriften har det.</li>
+  <li><b>Våre erfaringer</b>: hvordan det gikk da retten ble laget.</li>
+  <li><b>Opphav og kilder</b>: hvor oppskriften kommer fra, med lenke til kilden, og hvem som har laget bildet.</li></ul>
+  <p>Røde, understrekede navn er lenker til en annen oppskrift i kokeboka.</p>`],
  ['meny','Ukemeny',()=>`<p>Ukemenyen viser i dag og elleve dager fremover, med ukenummer og dag.</p>
   <ul><li>Trykk på en dag for å velge en oppskrift, eller skriv fritt (for eksempel «Pizza» eller «Middag hos mor»). Det du skriver fritt, foreslås igjen neste gang.</li>
   <li>Trykk ⋯ på en dag for flere valg: bytt middag, åpne oppskriften, legg ingrediensene i handlelista, merk som hoppet over, flytt til første ledige dag, bytt med dagen før eller etter, eller fjern middagen.</li>
@@ -852,6 +911,12 @@ const HJELP=[
  ['bak','Hvem står bak?',()=>`
   <h4>Hvem har laget dette?</h4>
   <p>Dette er et hobbyprosjekt. Ideene er mine, og jeg bestemmer hvordan alt skal virke. Claude, en KI-assistent, tegner og skriver koden etter mine beskrivelser. Ingen programmer regnes som ferdige før jeg har prøvd dem og godkjent at de er blitt slik jeg vil ha dem.</p>
+  <h4>Hvordan er kokeboka laget?</h4>
+  <p>Runes Kokebok er min samling av oppskrifter, og jeg er ansvarlig for det som står i den. Oppskriftene kommer fra flere steder:</p>
+  <ul><li>Mine egne oppskrifter, og private oppskrifter fra familien.</li>
+  <li>Oppskrifter jeg har funnet i norske og utenlandske kokebøker, hos matbloggere, på matnettsteder eller i videoer. Da står kilden oppgitt.</li>
+  <li>Ideer jeg har hatt, der Claude enten har funnet en passende oppskrift på nettet eller laget en ny.</li></ul>
+  <p>Hver oppskrift er merket, så du ser hvor den kommer fra og om den er prøvd. Claude samler oppskriftene, skriver dem i samme stil og gjør boka lett å bruke, med tegninger, kategorier og merker. Matbildene er enten mine egne eller laget med et annet KI-verktøy, og det står på hver oppskrift hvilke som er hva. Claude kommer med forslag, men det er jeg som bestemmer.</p>
   <h4>Liker du dette programmet?</h4>
   <p>Da finner du kanskje flere du liker i Enurs verksted. Alt er gratis, og ingenting må installeres.</p>
   <p><a class="flere" href="https://verksted.enurr.workers.dev/" target="_blank" rel="noopener">Se flere programmer</a></p>`]

@@ -344,5 +344,6 @@ const F=[
 ['Tomatsuppe med kylling og pasta','Første oppskrift i kategorien Supper.'],
 ['Myke kaker','Sjokoladekake, gulrotkake, ostekake eller bløtkake.']
 ];
-return {C,CM,IL,R,TI,T,F,HOME,dato:"30. desember 2026",hentet:"30. des. 2026 kl. 14:56"};
+const _v=n=>{try{return eval(n)}catch(_){return {}}};
+return {C,CM,IL,R,TI,T,F,HOME,OP:_v('OP'),ST:_v('ST'),BR:_v('BR'),dato:"30. desember 2026",hentet:"30. des. 2026 kl. 14:58"};
 })();

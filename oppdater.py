@@ -52,7 +52,8 @@ def hent_data(html: str) -> str:
         "// Laget automatisk fra Kokeboken av oppdater.py. Ikke rediger for hånd.\n"
         "window.KOKEBOK=(()=>{\n"
         + blokk
-        + "\nreturn {C,CM,IL,R,TI,T,F,HOME,dato:" + repr(dato).replace("'", '"') + "};\n})();\n"
+        + "\nconst _v=n=>{try{return eval(n)}catch(_){return {}}};"
+        + "\nreturn {C,CM,IL,R,TI,T,F,HOME,OP:_v('OP'),ST:_v('ST'),BR:_v('BR'),dato:" + repr(dato).replace("'", '"') + "};\n})();\n"
     )
 
 
