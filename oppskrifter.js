@@ -353,5 +353,5 @@ const F=[
 ['Myke kaker','Sjokoladekake, gulrotkake, ostekake eller bløtkake.']
 ];
 const _v=n=>{try{return eval(n)}catch(_){return {}}};
-return {C,CM,IL,R,TI,T,F,HOME,OP:_v('OP'),ST:_v('ST'),BR:_v('BR'),dato:"31. desember 2026",hentet:"31. des. 2026 kl. 21:41"};
+return {C,CM,IL,R,TI,T,F,HOME,OP:_v('OP'),ST:_v('ST'),BR:_v('BR'),dato:"31. desember 2026",hentet:"1. jan. 2027 kl. 22:02"};
 })();
