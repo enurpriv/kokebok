@@ -2,7 +2,7 @@
 
 **Adresse:** https://enurpriv.github.io/kokebok/
 **Delekopi (for familie og venner):** https://kokebok.enurr.workers.dev
-**Versjon:** 1.7
+**Versjon:** 1.8
 
 ## Hva programmet gjør
 Runes Kokebok som app på telefonen. Alle oppskriftene fra kokeboka, med:
@@ -34,6 +34,7 @@ og laster den opp til https://kokebok.enurr.workers.dev hver gang appen eller op
 Trenger hemmelighetene `CLOUDFLARE_API_TOKEN` og `CLOUDFLARE_ACCOUNT_ID` i repoet.
 
 ## Versjoner
+- **1.8** (2.1.2027): hjelpevinduet er bredere på PC, og fanene går over flere linjer, så alle er synlige på både PC og mobil.
 - **1.7** (30.12.2026): merker for opphav (privat, fra kilde, tilpasset, laget med/av AI) og testing, tips gruppert med de viktigste først, varianter, våre erfaringer, opphav og kilder med lenker, lenker mellom oppskrifter, og avsnittet «Hvordan er kokeboka laget?» under «Hvem står bak?».
 - **1.3** (27.12.2026): knapp for tilbakemelding, hjelpefane «Personvern», og interne lenker til Claude er tatt ut av `oppskrifter.js`.
 - **1.1** (25.12.2026): hjelpefanene og kategoriknappene går over flere linjer på PC, ×-knapp i hjelpen, hentetiden oppdateres ved hver sjekk.
