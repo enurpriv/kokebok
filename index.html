@@ -46,15 +46,14 @@ header.topp{background:var(--tom);color:#fff8f2;padding-top:var(--top);position:
 /* ---------- Hjelp (gul ?) ---------- */
 .hjelpknapp{width:40px;height:40px;border-radius:50%;border:0;background:var(--saf);color:#1f1300;font:800 22px/1 "Nunito Sans",system-ui,sans-serif;flex:none;cursor:pointer;box-shadow:0 2px 6px #0004}
 .hjelpknapp:active{transform:scale(.94)}
-#ark .hfaner{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:4px -16px 12px;padding:0 16px}
-#ark .hfaner::-webkit-scrollbar{display:none}
-@media (min-width:600px),(hover:hover){#ark .hfaner{flex-wrap:wrap;overflow:visible}}
+#ark .hfaner{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+@media(max-width:480px){#ark .hfaner{gap:5px}#ark .hfaner button{padding-left:10px;padding-right:10px}}
 #ark .hhode{display:flex;align-items:center;justify-content:space-between;gap:10px}
 #ark .lukkx{width:40px;height:40px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);font-size:24px;line-height:1;cursor:pointer;flex:none}
 #ark .hfaner button{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;font-weight:800;font-size:14px;cursor:pointer;min-height:40px}
 #ark .hfaner button[aria-selected=true]{background:var(--tom);border-color:var(--tom);color:#fff}
 #ark .hfane h3,#ark .hfane h4{font:800 17px Fraunces,Georgia,serif;margin:14px 0 4px}
-#ark .hfane p,#ark .hfane li{font-size:15.5px;line-height:1.5}
+#ark .hfane p,#ark .hfane li{font-size:15.5px;line-height:1.5;max-width:68ch}
 #ark .hfane p{margin:0 0 8px}
 #ark .hfane ul{margin:0 0 8px;padding-left:20px}
 #ark .hfane li{margin-bottom:4px}
@@ -63,9 +62,12 @@ a.flere.flere{display:inline-block;margin:4px 0 8px;padding:12px 20px;border-rad
 
 /* Hjelpen: bare innholdet ruller, så knappen nederst alltid er synlig */
 #ark .hjelpark{display:flex;flex-direction:column;overflow:hidden}
+#ark .flate.hjelpark{max-width:740px}
 #ark .hjelpark>*{flex:none}
 #ark .hjelpark .hfane{flex:0 1 auto;overflow-y:auto}
 #ark .hjelpark .sig{margin-top:12px}
+/* Lav skjerm, som en mobil på siden: hele vinduet ruller, så det blir plass til teksten */
+@media(max-height:500px){#ark .hjelpark{overflow-y:auto}#ark .hjelpark>.hfane{flex:none;max-height:none}}
 #tbKnapp{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:14px;background:#1f7a4a;color:#fff;font-weight:800;cursor:pointer}
 
 /* ---------- Tilbakemelding ---------- */
@@ -458,7 +460,7 @@ img.foto{display:block;width:100%;height:100%;object-fit:cover}
 <script src="oppskrifter.js"></script>
 <script>
 {
-const VERSJON='1.7';
+const VERSJON='1.8';
 const {C,CM,IL,R,TI,T,F,dato,hentet}=window.KOKEBOK;
 const OP=window.KOKEBOK.OP||{},ST=window.KOKEBOK.ST||{},BR=window.KOKEBOK.BR||{};
 const versjonTekst='Versjon '+VERSJON+(hentet?' · Oppskrifter hentet '+hentet:'');
@@ -927,10 +929,8 @@ const visHjelp=()=>{const f=visArk(`<div class="hhode"><h3>Hjelp</h3><button cla
   <div class="tomrad"><button id="tbKnapp" title="Meld fra om feil, forslag eller ros">💬 Gi tilbakemelding</button><button id="tommel" aria-pressed="${tommelGitt}" aria-label="Tommel opp for kokeboka" title="Liker du appen? Gi en tommel opp">👍</button><p id="tommelSvar" role="status"></p></div>
   <p class="sig" id="sig">Et Enur-program · versjon ${VERSJON}${hentet?'<br>Oppskrifter hentet '+e(hentet):''}</p>`);
   f.setAttribute('aria-label','Hjelp');f.classList.add('hjelpark');
-  // hold den valgte fanen synlig i fanelinjen
-  const visValgt=()=>{const rad=f.querySelector('.hfaner'),v=rad.querySelector('[aria-selected=true]');rad.scrollLeft=v.offsetLeft-rad.offsetLeft-(rad.clientWidth-v.offsetWidth)/2};visValgt();
   f.addEventListener('click',ev=>{if(ev.target.closest('#lukkhjelp')){lukkArk();return}if(ev.target.closest('#tbKnapp')){lukkArk();aapneTilbake();return}const b=ev.target.closest('[data-hf]');if(!b)return;hjelpFane=b.dataset.hf;
-    f.querySelectorAll('[data-hf]').forEach(x=>x.setAttribute('aria-selected',x===b));const inn=f.querySelector('.hfane');inn.innerHTML=HJELP.find(h=>h[0]===hjelpFane)[2]();inn.scrollTop=0;visValgt()})};
+    f.querySelectorAll('[data-hf]').forEach(x=>x.setAttribute('aria-selected',x===b));const inn=f.querySelector('.hfane');inn.innerHTML=HJELP.find(h=>h[0]===hjelpFane)[2]();inn.scrollTop=0})};
 $('hjelp').addEventListener('click',visHjelp);
 
 // ---------- Tilbakemelding ----------
