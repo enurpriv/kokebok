@@ -67,7 +67,7 @@ a.flere.flere{display:inline-block;margin:4px 0 8px;padding:12px 20px;border-rad
 #ark .hjelpark .hfane{flex:0 1 auto;overflow-y:auto}
 #ark .hjelpark .sig{margin-top:12px}
 /* Lav skjerm, som en mobil på siden: hele vinduet ruller, så det blir plass til teksten */
-@media(max-height:500px){#ark .hjelpark{overflow-y:auto}#ark .hjelpark>.hfane{flex:none;max-height:none}}
+@media(max-height:500px),(orientation:portrait) and (max-height:640px){#ark .hjelpark{overflow-y:auto}#ark .hjelpark>.hfane{flex:none;max-height:none}}
 #tbKnapp{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:14px;background:#1f7a4a;color:#fff;font-weight:800;cursor:pointer}
 
 /* ---------- Tilbakemelding ---------- */
@@ -348,6 +348,8 @@ img.foto{display:block;width:100%;height:100%;object-fit:cover}
 .tomrad #tommel[aria-pressed=true]{background:#bfe8cd;box-shadow:inset 0 0 0 3px #1f7a4c}
 .tomrad #tommelSvar{flex-basis:100%;margin:6px 0 0;font-size:15px;font-weight:600;text-align:center}
 .tomrad #tommelSvar:empty{display:none}
+.tomrad a.tilverksted{flex:1 0 100%;display:flex;align-items:center;justify-content:center;min-height:48px;margin:8px 0 0;padding:6px 8px;border-radius:14px;background:#d5ecdc;color:#17603b;font-size:16px;font-weight:800;line-height:1.25;text-align:center;text-decoration:none}
+@media(orientation:landscape) and (max-height:560px){.tomrad a.tilverksted{flex:1 1 auto;margin:0}#tommelSvar{order:1}.tomrad #tbKnapp{flex:1 1 auto;white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -460,7 +462,7 @@ img.foto{display:block;width:100%;height:100%;object-fit:cover}
 <script src="oppskrifter.js"></script>
 <script>
 {
-const VERSJON='1.8';
+const VERSJON='1.9';
 const {C,CM,IL,R,TI,T,F,dato,hentet}=window.KOKEBOK;
 const OP=window.KOKEBOK.OP||{},ST=window.KOKEBOK.ST||{},BR=window.KOKEBOK.BR||{};
 const versjonTekst='Versjon '+VERSJON+(hentet?' · Oppskrifter hentet '+hentet:'');
@@ -926,7 +928,7 @@ const HJELP=[
 let hjelpFane='start';
 const visHjelp=()=>{const f=visArk(`<div class="hhode"><h3>Hjelp</h3><button class="lukkx" id="lukkhjelp" aria-label="Lukk hjelpen">×</button></div><div class="hfaner" role="tablist">${HJELP.map(([id,navn])=>`<button role="tab" data-hf="${id}" aria-selected="${id===hjelpFane}">${navn}</button>`).join('')}</div>
   <div class="hfane">${HJELP.find(h=>h[0]===hjelpFane)[2]()}</div>
-  <div class="tomrad"><button id="tbKnapp" title="Meld fra om feil, forslag eller ros">💬 Gi tilbakemelding</button><button id="tommel" aria-pressed="${tommelGitt}" aria-label="Tommel opp for kokeboka" title="Liker du appen? Gi en tommel opp">👍</button><p id="tommelSvar" role="status"></p></div>
+  <div class="tomrad"><button id="tbKnapp" title="Meld fra om feil, forslag eller ros">💬 Gi tilbakemelding</button><button id="tommel" aria-pressed="${tommelGitt}" aria-label="Tommel opp for kokeboka" title="Liker du appen? Gi en tommel opp">👍</button><p id="tommelSvar" role="status"></p><a class="tilverksted" href="https://verksted.enurr.workers.dev/" target="_blank" rel="noopener">🧰 Flere programmer i Enurs verksted</a></div>
   <p class="sig" id="sig">Et Enur-program · versjon ${VERSJON}${hentet?'<br>Oppskrifter hentet '+e(hentet):''}</p>`);
   f.setAttribute('aria-label','Hjelp');f.classList.add('hjelpark');
   f.addEventListener('click',ev=>{if(ev.target.closest('#lukkhjelp')){lukkArk();return}if(ev.target.closest('#tbKnapp')){lukkArk();aapneTilbake();return}const b=ev.target.closest('[data-hf]');if(!b)return;hjelpFane=b.dataset.hf;
